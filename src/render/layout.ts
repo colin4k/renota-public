@@ -177,7 +177,7 @@ function fullTitle(meta: PageMeta): string {
 /**
  * 首页页脚的第三方收录徽章（原样嵌入，深色版）。
  *
- * 两家都是「服务商给一段固定 HTML，贴上去换收录 / 曝光」：
+ * 三家都是「服务商给一段固定 HTML / 一个图片地址，贴上去换收录 / 曝光」：
  *
  * - ShapelessAI 会校验：服务端 HTML 里能搜到真实文本 "Featured on ShapelessAI"、
  *   一条指向 shapelessai.com/ai-tools/renota 的普通外链、且没有 rel="nofollow"。
@@ -185,12 +185,17 @@ function fullTitle(meta: PageMeta): string {
  *   （浅色卡 / 图片条 / 纯文字链，见 https://shapelessai.com/ai-tools/badge）。
  * - Zivvi 给的是实时 SVG（`/badge/renota?theme=dark`），图片里带当前 upvote 数，
  *   会随投票自己变，所以不要把它下载到本地自托管 —— 那样数字就冻住了。
+ * - LaunchNest 校验：页面里能找到徽章图、图外面套着指向 `/p/renota` 的回链、回链上
+ *   没有 `nofollow` / `sponsored` / `ugc`。免费档用 `variant=listed`（「Listed on」），
+ *   付费 Featured 才用 `variant=featured`。
  *
- * 两者都只在首页输出：多放一页就多一次到第三方的请求，而两边看的都是首页。
+ * 三者都只在首页输出：多放一页就多一次到第三方的请求，而三家看的都是首页。
  */
 const SHAPELESS_BADGE = `<a class="footer-badge" href="https://shapelessai.com/ai-tools/renota?utm_source=werenota.com" target="_blank" rel="noopener noreferrer" title="Renota - Featured on ShapelessAI" style="display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 20px 0 14px;border-radius:14px;background:#14181e;border:1.5px solid rgba(100,160,248,.38);box-sizing:border-box;text-decoration:none;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif;line-height:1"><img src="https://shapelessai.com/brand/logo-mark.png" alt="" width="54" height="30" style="display:block;height:30px;width:auto;filter:brightness(2.1) saturate(.8)"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:10px;font-weight:700;letter-spacing:.16em;color:#9aa0a8">FEATURED ON</span><span style="font-size:20px;font-weight:700;letter-spacing:-.02em;color:#f8f8f4">Shapeless<span style="color:#64a0f8">AI</span></span></span></a>`;
 
 const ZIVVI_BADGE = `<a class="footer-badge" href="https://zivvi.app/apps/renota" target="_blank" rel="noopener"><img src="https://zivvi.app/badge/renota?theme=dark" alt="Renota on Zivvi" width="220" height="54" /></a>`;
+
+const LAUNCHNEST_BADGE = `<a class="footer-badge" href="https://launchnest.io/p/renota" target="_blank" rel="noopener"><img src="https://launchnest.io/badge/renota.svg?variant=listed" alt="Renota on LaunchNest" width="220" height="56" /></a>`;
 
 
 export function renderPage(meta: PageMeta): string {
@@ -210,6 +215,7 @@ export function renderPage(meta: PageMeta): string {
       <div class="footer-badges">
         ${SHAPELESS_BADGE}
         ${ZIVVI_BADGE}
+        ${LAUNCHNEST_BADGE}
       </div>`
       : "";
 
