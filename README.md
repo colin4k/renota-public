@@ -39,7 +39,7 @@ npm run indexnow               # 把 sitemap 里的 URL 推给 Bing / Yandex
 
 `cf build` 把站点和 `src/worker.ts` 一起写进 `.cloudflare/output/`，`--prebuilt` 直接上传这份产物，不会再构建一次。缓存与安全响应头在 `public/_headers`，随构建复制到 `dist/`。
 
-`src/worker.ts` 只做两件事：裸域 301 到 www、把访客国家写进结算页。三条配置缺一不可，少任何一条 Worker 都不会按预期生效：
+`src/worker.ts` 只做三件事：裸域 301 到 www、旧 WordPress 地址 301 回首页、把访客国家写进结算页。三条配置缺一不可，少任何一条 Worker 都不会按预期生效：
 
 | 配置 | 作用 |
 |---|---|
@@ -56,6 +56,10 @@ src/site.ts  →  site.url
 `canonical`、`hreflang`、`sitemap.xml`、`robots.txt`、OG 图地址都由它生成，改完全站一致。`werenota.com` 与 `www.werenota.com` 都绑同一个 Worker，只有 www 是站点主机名，裸域一律 301。
 
 > 静态资源层对 `/chrome` 会自动映射到 `/chrome/index.html`，与站内使用的 `/chrome/` 形式一致，不需要额外的重写规则。
+
+### 旧 WordPress 地址
+
+域名在 2025 年 10–11 月跑过 WordPress，重建后旧地址没有跳转，Search Console 仍在按 404 重抓。`src/worker.ts` 的 `LEGACY_PATH_SEGMENTS` 把 `/Jahr`、`/Monat`、`/年`、`/月`、`/feed` 301 回首页（带语言前缀的归到该语言首页），并容忍尾斜杠、大小写和 percent-encoding 三种变体。这串清单来自 Search Console 的验证报告；后续再发现同类遗留地址，加到这一处即可。
 
 ## SEO 做了什么
 
