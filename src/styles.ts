@@ -816,14 +816,26 @@ code, pre, kbd { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Me
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .site-footer a { color: var(--text-2); font-size: 0.875rem; text-decoration: none; transition: color var(--t-fast) var(--ease); }
 .site-footer a:hover { color: var(--text); }
-.footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hairline); color: var(--muted); font-size: 0.8125rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-/* 第三方收录徽章：外观由各家自己的内联样式 / SVG 决定，这里只管它们在页脚底行的位置，
-   以及不要继承 .site-footer a 的悬停提亮（它们是外链卡片，不是文字链接）。 */
-.footer-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
-.footer-badges .footer-badge { flex: none; }
+.footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hairline); color: var(--muted); font-size: 0.8125rem; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+/* 第三方收录徽章：外观由各家自己的内联样式 / SVG 决定，这里只管它们在页脚的行列。
+   统一 56px 行高 —— 与 ShapelessAI 卡片的内联 height:56px 对齐（那家的内联样式不能改，
+   也不该改：要换外观只能整体换成对方给的另一个版本）；其余四枚按同一高度等比缩放，
+   一行之内视觉高度才一致。720px ≈ 三枚 220px + 两个 12px 间距，换行时左对齐，
+   不会把五枚硬塞成一行。 */
+.footer-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 12px; max-width: 720px; }
+.footer-badges .footer-badge { flex: none; display: flex; align-items: center; height: 56px; }
 .footer-badges .footer-badge:hover { color: inherit; }
 /* 徽章是 <img> 或内联 flex 卡，行内基线会在图下留 4px 空隙，压掉。 */
 .footer-badges img { display: block; }
+/* 只约束「图片徽章」的直接子图：固定高 56、宽度 auto 保持原始比例（replace 元素有
+   width/height 属性，天然有 aspect-ratio，加载前也不会跳版）。ShapelessAI 卡片内部的
+   logo 自带内联 height:30px / width:auto，内联样式优先，不受这条影响 —— 但不要写
+   不带作用域的 img { height: ... } 去赌这一点。
+   object-fit: contain 在这里不负责「防变形」：height:100% + width:auto 本身已等比，正常
+   路径不会 letterbox。它唯一的用途是兜住 max-width:100% 被触发的极端窄容器（容器比
+   图片原始宽度还窄时，宽度被压、高度仍是 56，此时靠它避免拉伸；代价是那一路会留边）。
+   object-position 把可能的留边推到右侧，图始终贴左缘、与行首对齐。 */
+.footer-badges .footer-badge > img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
 .muted { color: var(--text-2); }
 .small { font-size: 0.875rem; }
 
@@ -871,12 +883,16 @@ code, pre, kbd { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Me
   .hero.home { padding: 56px 0 40px; }
   .get-dialog:target { padding: 16px; }
   .get-dialog-panel { padding: 20px; }
-  /* 窄屏徽章必然换到第二行，靠左站队才跟上面的版权行对齐。 */
-  .footer-badges { justify-content: flex-start; }
   .post-title { font-size: 1.125rem; }
   .post-item { padding: 24px 0; }
   .post-body > h2 { margin-top: 40px; }
   .post-figure { margin: 32px 0; }
+}
+
+@media (max-width: 640px) {
+  /* 单列：375px 下两列会把 296 宽的 KittyLaunch 压到 157px（缩 47%），图里的字直接糊掉。
+     单列保持每枚的原始比例，只改排列方向；左对齐与桌面端一致。 */
+  .footer-badges { flex-direction: column; align-items: flex-start; max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
