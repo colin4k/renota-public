@@ -37,6 +37,8 @@ Renota is a private, local-first knowledge base for researchers, students and re
 - [Renota for Android](https://www.werenota.com/android/)
 - [Pricing](https://www.werenota.com/pricing/)
 - [FAQ](https://www.werenota.com/faq/)
+- [Blog](https://www.werenota.com/blog/): notes on knowledge bases and knowledge management
+- [Knowledge Base, Rebuilt: 3,000 Screenshots Later](https://www.werenota.com/blog/ai-era-knowledge-trap/): why a personal knowledge base fails at the organising step, and what Renota does about it
 - [Privacy policy](https://www.werenota.com/privacy/)
 - [Account](https://www.werenota.com/account/)
 

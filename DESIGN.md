@@ -323,6 +323,23 @@ components:
 
 `input-field`：最暗一档 {colors.surface-container-low} + 1px 发丝线 + {rounded.md}。聚焦时用 2px {colors.secondary} 描边，不换底色、不加阴影。占位符用 `#6b7180`，不能用 outline 色（太浅会读成禁用态）。
 
+### 文章列表条目
+
+一篇文章一个条目，条目之间只用 1px `--hairline` 分隔，不用卡片、不用阴影。
+
+- 结构：日期 + 标签行 → 标题（h2，1.25rem，可点）→ 摘要（`--text-2`，最多 2 行）→ 阅读全文（`--link`，带 → 箭头）。
+- 日期用 `tabular-nums`，格式 `YYYY-MM-DD`，放在标题**上方**（读者先看新鲜度再看标题）。
+- 标签是纯文本，`--muted`，11px 字号档，用 `·` 或 8px 间距分隔；不做胶囊底色（胶囊在深色下会像按钮）。
+- 标题 hover：颜色转 `--accent`，不加下划线、不加位移。这是琥珀在文字上的悬停用途，仍不作底色、描边或装饰线。整条不可点（避免与「阅读全文」两个热区打架）。
+
+### 文章正文与图注
+
+- 正文测度 68ch（见「Layout」的 62–70ch），色 `--text`，行高 1.75（中文 ≥1.65 的下限之上）。
+- 正文内 h2（由 markdown `###` 提升而来）：1.5rem/500，上间距 56px、下 16px，首个 h2 不接受额外上间距。
+- 图：`display:block; width:100%; height:auto; border-radius: var(--radius); border: 1px solid var(--hairline)`，底色 `--surface-low`。
+- 图注是 `figcaption`（`.post-figure figcaption`，没有独立类名）：`--muted`，0.8125rem，行高 1.6，**居中**，上间距 12px；它是阅读辅助，不得使用强调色。
+- 窄图（宽 < 620px 的原图，如 484px 的 App 截图）居中显示并限制 `max-width: 520px`，避免被拉伸到 68ch 宽度后模糊。`is-narrow` 在渲染期按原图宽度加类，不靠 CSS 猜——裁切与居中取决于原图宽度，纯 CSS 拿不到。
+
 ### 文字承载
 
 - `plan-price` 用 {typography.headline-lg} 承载价格，这是页面第二大的字，`tabular-nums`。
@@ -378,4 +395,6 @@ components:
 - **Do** 保证正文 ≥ 4.5:1、大字号 ≥ 3:1，改 token 后重跑 `npm run design:lint`。
 - **Do** 用 `prefers-reduced-motion` 把所有过渡与入场降为 0。
 - **Do** 把插图、图标、发丝线、焦点环放在同一套 1.5–2px 视觉重量上，界面才像一个整体。
+- **Don't** 把文章配图做成卡片或加阴影——图就是图，边框已经足够把图和正文分开。
+- **Don't** 在列表条目里放缩略图；没有合适比例的封面时，纯文字条目比裁切变形的缩略图更可信。
 - **Do** 记住产品的长相：一个阅读窗口、一段被划线的原文、一张带角标的回答。任何与这三样无关的装饰都是要删的。

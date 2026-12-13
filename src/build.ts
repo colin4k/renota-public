@@ -17,6 +17,8 @@ import { renderWelcome } from "./render/welcome.js";
 import { readPaddleClientConfig } from "./paddle.js";
 import { css } from "./styles.js";
 import { renderOgSvg } from "./og.js";
+import { blogRoutes } from "./blog/render.js";
+import { assertBlogAssets } from "./blog/posts.js";
 
 const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
@@ -34,26 +36,44 @@ function htmlPath(locale: Locale, page: PageKey): string {
   return path.join(dist, p.replace(/^\//, ""), "index.html");
 }
 
-function sitemap(entries: LocaleEntry[]): string {
-  // alternates 按「页面」聚合：每种语言都不能只看到自己那条，否则 hreflang 就失效了。
-  const byPage = new Map<PageKey, Array<[Locale, string]>>();
+/** URL 路径 → 磁盘上的 index.html。博客页不挂在 page 枚举上，只能按路径算。 */
+const pathToHtml = (p: string): string => path.join(dist, p.replace(/^\//, ""), "index.html");
+
+/**
+ * 只服务 sitemap 的扁平条目：站点页与博客页走同一套序列化。
+ * group = 同一篇内容的不同语言版本（站点页用 page key，博客用 blog:<slug>）。
+ */
+export interface SitemapEntry {
+  locale: Locale;
+  path: string;
+  /** 组内 defaultLocale 那条的 path，用于 x-default */
+  defaultPath: string;
+  lastmod: string;
+  changefreq: "weekly" | "monthly";
+  priority: string;
+  group: string;
+}
+
+function sitemap(entries: SitemapEntry[]): string {
+  // alternates 按「组」聚合：每种语言都不能只看到自己那条，否则 hreflang 就失效了。
+  const byGroup = new Map<string, Array<[Locale, string]>>();
   for (const entry of entries) {
-    const list = byPage.get(entry.page) ?? [];
+    const list = byGroup.get(entry.group) ?? [];
     list.push([entry.locale, `${site.url}${entry.path}`]);
-    byPage.set(entry.page, list);
+    byGroup.set(entry.group, list);
   }
 
   const urls = entries
     .map((entry) => {
-      const alternates = (byPage.get(entry.page) ?? [])
+      const alternates = (byGroup.get(entry.group) ?? [])
         .map(([altLocale, href]) => `    <xhtml:link rel="alternate" hreflang="${altLocale}" href="${href}"/>`)
         .join("\n");
       const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}${entry.defaultPath}"/>`;
       return `  <url>
     <loc>${site.url}${entry.path}</loc>
     <lastmod>${entry.lastmod}</lastmod>
-    <changefreq>${entry.page === "home" ? "weekly" : "monthly"}</changefreq>
-    <priority>${entry.page === "home" ? "1.0" : "0.8"}</priority>
+    <changefreq>${entry.changefreq}</changefreq>
+    <priority>${entry.priority}</priority>
 ${alternates}
 ${xDefault}
   </url>`;
@@ -151,6 +171,8 @@ async function rasterize(svg: string, width: number): Promise<Buffer | null> {
 async function build(): Promise<void> {
   // 先于一切文件操作：配置不完整就别产出半成品站点。
   const paddle = readPaddleClientConfig();
+  // 正文引用的图片、OG 图缺一张就是线上 404，构建期直接失败。
+  assertBlogAssets();
 
   await rm(dist, { recursive: true, force: true });
   await mkdir(path.join(dist, "assets"), { recursive: true });
@@ -223,10 +245,31 @@ async function build(): Promise<void> {
     await writeFile(welcomeFile, renderPage({ ...renderWelcome(locale), cssHref }));
   }
 
+  // 博客：列表页与详情页都由路由表产出，写页走 pathToHtml。
+  const blogPageEntries = await blogRoutes();
+  for (const route of blogPageEntries) {
+    const file = pathToHtml(route.path);
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, renderPage({ ...route.meta, cssHref }));
+  }
+
   // 账号页是功能区，不收录进站点地图，避免被索引到。
+  // 过滤放在 map 成 SitemapEntry 之前：map 之后 group 已定型，再滤会留下空组。
+  const siteSitemap: SitemapEntry[] = entries
+    .filter((entry) => entry.page !== "account")
+    .map((entry) => ({
+      locale: entry.locale,
+      path: entry.path,
+      defaultPath: entry.defaultPath,
+      lastmod: entry.lastmod,
+      changefreq: entry.page === "home" ? "weekly" : "monthly",
+      priority: entry.page === "home" ? "1.0" : "0.8",
+      group: entry.page,
+    }));
+
   await writeFile(
     path.join(dist, "sitemap.xml"),
-    sitemap(entries.filter((e) => e.page !== "account")),
+    sitemap([...siteSitemap, ...blogPageEntries.map((route) => route.sitemap)]),
   );
 
   // 社交预览图：优先复用 public/og/ 里已生成好的 PNG（提交进仓库），
@@ -276,8 +319,10 @@ async function build(): Promise<void> {
   const iconPng = await rasterize(iconSvg, 180);
   if (iconPng) await writeFile(path.join(dist, "apple-touch-icon.png"), iconPng);
 
-  console.log(`✔ built ${entries.length} pages for ${locales.length} locale(s) → dist/`);
+  const total = entries.length + blogPageEntries.length;
+  console.log(`✔ built ${total} pages for ${locales.length} locale(s) → dist/`);
   for (const entry of entries) console.log(`  ${entry.path}`);
+  for (const route of blogPageEntries) console.log(`  ${route.path}`);
 
   if (process.argv.includes("--serve")) {
     const { serve } = await import("./serve.js");

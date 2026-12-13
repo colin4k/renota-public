@@ -1,6 +1,8 @@
 // HTML 骨架：所有 SEO 相关标签集中在这里，页面内容只负责正文。
 
 import { site } from "../site.js";
+import { blogText } from "../blog/i18n.js";
+import { blogListPath, isBlogLocale } from "../blog/paths.js";
 import { content, htmlLang, ogLocale, type Content } from "../i18n/index.js";
 import {
   defaultLocale,
@@ -21,8 +23,8 @@ import {
 export type UtilityPageKey = "checkout" | "welcome";
 export type AnyPageKey = PageKey | UtilityPageKey;
 
-function isSitePage(page: AnyPageKey): page is PageKey {
-  return (pages as readonly string[]).includes(page);
+function isSitePage(page: AnyPageKey | null): page is PageKey {
+  return page !== null && (pages as readonly string[]).includes(page);
 }
 
 /**
@@ -32,9 +34,16 @@ function isSitePage(page: AnyPageKey): page is PageKey {
  */
 export const DEFAULT_CSS_HREF = "/assets/styles.css";
 
+/** 一个语言版本的链接；path 形如 "/blog/x/"，不含域名。 */
+export interface AltLink {
+  locale: Locale;
+  path: string;
+}
+
 export interface PageMeta {
   locale: Locale;
-  page: AnyPageKey;
+  /** null = 不挂在站点页面枚举上的页面（博客）。 */
+  page: AnyPageKey | null;
   /** 功能页的 canonical 路径（站点页面由 page + locale 推导，不用填） */
   canonicalPath?: string;
   /** <title>，不含站点名后缀（由这里统一拼） */
@@ -48,6 +57,18 @@ export interface PageMeta {
   indexable?: boolean;
   /** 带内容哈希的样式表路径，由构建流程注入 */
   cssHref?: string;
+  /** 该页真实存在的语言版本（含自身）；缺省 = 全部 locales（旧行为） */
+  alternates?: AltLink[];
+  /** 缺省 "website"（旧行为），文章的详情页传 "article" */
+  ogType?: "website" | "article";
+  /** 形如 "/og/blog-x-zh-CN.png"；缺省按页面枚举推导（旧行为） */
+  ogImagePath?: string;
+  /** 仅 article：og:article:published_time */
+  publishedAt?: string;
+  /** 仅 article：og:article:modified_time */
+  updatedAt?: string;
+  /** 仅 article：og:article:section */
+  section?: string;
 }
 
 export function escapeHtml(value: string): string {
@@ -90,7 +111,8 @@ const PAGE_EVENTS: Partial<Record<AnyPageKey, string>> = {
  * 本地构建产物里不会出现任何外部请求。
  * 脚本是 defer 的，不进首屏关键路径，也不阻塞渲染。
  */
-function analyticsTag(page: AnyPageKey): string {
+function analyticsTag(page: AnyPageKey | null): string {
+  if (!page) return "";
   const { src, websiteId } = site.umami;
   if (!src || !websiteId) return "";
 
@@ -115,49 +137,77 @@ function analyticsTag(page: AnyPageKey): string {
  * 两份是同一组 href，SSR 静态站里没有副作用，换来的是纯 CSS 的两态切换
  * （内容页不允许加客户端 JS）。
  */
-function navLinks(locale: Locale, current: PageKey | null, c: Content): string {
-  const items: Array<[PageKey, string]> = [
-    ["chrome", c.nav.chrome],
-    ["zotero", c.nav.zotero],
-    ["android", c.nav.android],
-    ["pricing", c.nav.pricing],
-    ["privacy", c.nav.privacy],
-    ["account", c.nav.account],
+interface NavItem {
+  href: string;
+  label: string;
+  /**
+   * 允许「详见某栏目下的页面」也点亮该入口（博客详情页 → /blog/）。
+   * 只给博客开：首页的 /zh-CN/ 是其余所有 /zh-CN/* 的前缀，
+   * 无条件前缀匹配会让中文首页的六个入口同时点亮。
+   */
+  prefix?: boolean;
+}
+
+function navLinks(locale: Locale, currentPath: string, c: Content): string {
+  const items: NavItem[] = [
+    { href: pagePath(locale, "chrome"), label: c.nav.chrome },
+    { href: pagePath(locale, "zotero"), label: c.nav.zotero },
+    { href: pagePath(locale, "android"), label: c.nav.android },
+    { href: pagePath(locale, "pricing"), label: c.nav.pricing },
+    { href: pagePath(locale, "privacy"), label: c.nav.privacy },
+    // 博客只在中英出现：其余 8 语的 /ja/blog/ 等路由不存在，加进去就是死链。
+    ...(isBlogLocale(locale)
+      ? [{ href: blogListPath(locale), label: blogText(locale).navLabel, prefix: true }]
+      : []),
+    { href: pagePath(locale, "account"), label: c.nav.account },
   ];
   const links = items
-    .map(([key, label]) => {
-      const active = key === current ? ' aria-current="page"' : "";
-      return `<a href="${pagePath(locale, key)}"${active}>${escapeHtml(label)}</a>`;
+    .map(({ href, label, prefix }) => {
+      const active = currentPath === href || (prefix === true && currentPath.startsWith(href));
+      return `<a href="${escapeHtml(href)}"${active ? ' aria-current="page"' : ""}>${escapeHtml(label)}</a>`;
     })
     .join("");
   return links;
 }
 
-function languageSwitcher(locale: Locale, current: PageKey | null, c: Content): string {
-  // 功能页不参与语言互跳：结算页的文案由 Paddle 自己的本地化负责。
-  if (current === null) return "";
+function languageSwitcher(locale: Locale, links: AltLink[], c: Content): string {
+  // 功能页不参与语言互跳：结算页的文案由 Paddle 自己的本地化负责（links 为空）。
+  // 只列真实存在的版本：博客只有中英，列上 ja/de 就是 8 个 404。
+  const others = links.filter((link) => link.locale !== locale);
+  if (others.length === 0) return "";
   if (locales.length < 2) return "";
   // 语言名一律用它自己的写法（日本語、Français），不随界面语言变化 ——
   // 一个看不懂当前界面语言的用户，也能在这些原生名里找到自己那一行。
-  const links = locales
-    .filter((l) => l !== locale)
-    .map((l) => {
-      const label = localeLabels[l];
-      return `<a href="${pagePath(l, current)}" hreflang="${l}" lang="${l}">${escapeHtml(label)}</a>`;
+  const linksMarkup = others
+    .map((link) => {
+      const label = localeLabels[link.locale];
+      return `<a href="${link.path}" hreflang="${link.locale}" lang="${link.locale}">${escapeHtml(label)}</a>`;
     })
     .join("");
   const currentLabel = localeLabels[locale];
   return `<details class="lang">
     <summary aria-label="${escapeHtml(c.nav.language)}">${escapeHtml(currentLabel)}</summary>
-    <div class="lang-menu">${links}</div>
+    <div class="lang-menu">${linksMarkup}</div>
   </details>`;
 }
 
-function alternates(page: PageKey): string {
-  const tags = locales.map(
-    (l) => `  <link rel="alternate" hreflang="${l}" href="${abs(pagePath(l, page))}">`,
+/** 站点页面的默认语言版本：全部 locales（旧行为，博客不适用）。 */
+function defaultAlternates(page: PageKey): AltLink[] {
+  return locales.map((locale) => ({ locale, path: pagePath(locale, page) }));
+}
+
+/**
+ * hreflang 片段。入参是「含自身的全量版本」而不是「其他语言」——
+ * 自指那一条必须留着，否则 Google 会忽略整组 hreflang。
+ */
+function alternates(links: AltLink[]): string {
+  const tags = links.map(
+    (link) => `  <link rel="alternate" hreflang="${link.locale}" href="${abs(link.path)}">`,
   );
-  tags.push(`  <link rel="alternate" hreflang="x-default" href="${abs(pagePath(defaultLocale, page))}">`);
+  const xDefault = links.find((link) => link.locale === defaultLocale) ?? links[0];
+  if (xDefault) {
+    tags.push(`  <link rel="alternate" hreflang="x-default" href="${abs(xDefault.path)}">`);
+  }
   return tags.join("\n");
 }
 
@@ -197,16 +247,27 @@ const ZIVVI_BADGE = `<a class="footer-badge" href="https://zivvi.app/apps/renota
 
 const LAUNCHNEST_BADGE = `<a class="footer-badge" href="https://launchnest.io/p/renota" target="_blank" rel="noopener"><img src="https://launchnest.io/badge/renota.svg?variant=listed" alt="Renota on LaunchNest" width="220" height="56" /></a>`;
 
+const KITTYLAUNCH_BADGE = `<a class="footer-badge" href="https://kittylaunch.com/p/renota?utm_source=badge" target="_blank" rel="noopener"><img src="https://kittylaunch.com/api/public/badges/launch_badge.svg?style=pill&theme=light" width="296" height="76" alt="Renota, Verified by KittyLaunch" data-kittylaunch-badge="1" /></a>`;
+
+const POSTYOURSTARTUP_BADGE = `<a class="footer-badge" href="https://postyourstartup.com/startup/renota?ref=badge" target="_blank" rel="noopener"><img src="https://postyourstartup.com/api/badge/renota?theme=light" alt="Featured on PostYourStartup" width="212" height="55" /></a>`;
+
 
 export function renderPage(meta: PageMeta): string {
   const c = content(meta.locale);
   const title = fullTitle(meta);
   const sitePage = isSitePage(meta.page) ? meta.page : null;
+  // 导航高亮按 URL 判定：站点页面走 pagePath，其余（博客）走自己的 canonical 路径。
+  const navCurrent = sitePage ? pagePath(meta.locale, sitePage) : (meta.canonicalPath ?? "");
   const canonical = sitePage
     ? pageUrl(meta.locale, sitePage)
     : `${site.url}${meta.canonicalPath ?? "/"}`;
+  const alts = meta.alternates ?? (sitePage ? defaultAlternates(sitePage) : []);
   // 功能页没有预渲染的社媒预览图，也不该出现在分享卡片里。
-  const ogImage = sitePage ? `${site.url}/og/${sitePage}-${meta.locale}.png` : null;
+  const ogImage = meta.ogImagePath
+    ? `${site.url}${meta.ogImagePath}`
+    : sitePage
+      ? `${site.url}/og/${sitePage}-${meta.locale}.png`
+      : null;
   const indexable = meta.indexable !== false;
   // 收录徽章只挂首页页脚：两边看的都是首页，别让每页都向第三方要一次图。
   const featuredBadges =
@@ -216,10 +277,20 @@ export function renderPage(meta: PageMeta): string {
         ${SHAPELESS_BADGE}
         ${ZIVVI_BADGE}
         ${LAUNCHNEST_BADGE}
+        ${KITTYLAUNCH_BADGE}
+        ${POSTYOURSTARTUP_BADGE}
       </div>`
       : "";
 
-  const hreflangTags = sitePage ? alternates(sitePage) : "";
+  const hreflangTags = alts.length > 0 ? alternates(alts) : "";
+  // 文章专属的三条 og:article:*，只有显式声明 ogType:"article" 时才输出。
+  const articleTags =
+    meta.ogType === "article" && meta.publishedAt
+      ? `
+  <meta property="article:published_time" content="${meta.publishedAt}T00:00:00+08:00">
+  <meta property="article:modified_time" content="${meta.updatedAt ?? meta.publishedAt}T00:00:00+08:00">
+  <meta property="article:section" content="${escapeHtml(meta.section ?? "")}">`
+      : "";
   const ogImageTags = ogImage
     ? `  <meta property="og:image" content="${ogImage}">
   <meta property="og:image:width" content="1200">
@@ -233,7 +304,11 @@ export function renderPage(meta: PageMeta): string {
     .map((block) => `<script type="application/ld+json">${JSON.stringify(block)}</script>`)
     .join("\n  ");
 
-  const alternateLocales = locales
+  // 收了 hreflang 就收 og:locale:alternate；没给 alternates 的旧页面仍列全部语言（逐字节不变）。
+  const alternateLocaleCodes = meta.alternates
+    ? meta.alternates.map((link) => link.locale)
+    : locales;
+  const alternateLocales = alternateLocaleCodes
     .filter((l) => l !== meta.locale)
     .map((l) => `<meta property="og:locale:alternate" content="${ogLocale(l)}">`)
     .join("\n  ");
@@ -243,13 +318,13 @@ export function renderPage(meta: PageMeta): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(title)}</title>
+${meta.page === "home" && meta.locale === "en" ? `  <meta name="bizalt-site-verification" content="2e76bd7c2dae7b09941259e7fca3900d">\n` : ""}  <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(meta.description)}">
   <link rel="canonical" href="${canonical}">
 ${hreflangTags}
   <meta name="robots" content="${indexable ? "index, follow" : "noindex, follow"}">
   <meta name="theme-color" content="#0b0c0f">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${meta.ogType ?? "website"}">${articleTags}
   <meta property="og:site_name" content="${escapeHtml(c.siteName)}">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(meta.description)}">
@@ -278,14 +353,14 @@ ${analyticsTag(meta.page)}
         <span class="brand-name">${escapeHtml(c.siteName)}</span>
       </a>
       <nav class="site-nav" aria-label="${escapeHtml(c.common.productsNav)}">
-        ${navLinks(meta.locale, sitePage, c)}
+        ${navLinks(meta.locale, navCurrent, c)}
       </nav>
       <div class="header-actions">
         <details class="nav-menu">
           <summary aria-label="${escapeHtml(c.nav.menu)}"><span class="nav-menu-icon" aria-hidden="true"></span></summary>
-          <div class="nav-menu-panel">${navLinks(meta.locale, sitePage, c)}</div>
+          <div class="nav-menu-panel">${navLinks(meta.locale, navCurrent, c)}</div>
         </details>
-        ${languageSwitcher(meta.locale, sitePage, c)}
+        ${languageSwitcher(meta.locale, alts, c)}
       </div>
     </div>
   </header>

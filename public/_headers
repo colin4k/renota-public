@@ -7,6 +7,11 @@
 /og/*
   cache-control: public, max-age=604800
 
+# 文章配图放 /media/ 而不是 /assets/：后者是 immutable 一年，
+# 图一换老访客永远看不到新版。这里跟 /og/ 同档 —— 够快，改图一周内收敛。
+/media/*
+  cache-control: public, max-age=604800
+
 # HTML 每次都回源校验，保证改版后立刻生效
 /*.html
   cache-control: public, max-age=0, must-revalidate
