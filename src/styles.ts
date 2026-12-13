@@ -770,6 +770,30 @@ code, pre, kbd { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Me
 .prose th { background: var(--surface-low); color: var(--text); font-weight: 500; }
 .prose hr { border: none; border-top: 1px solid var(--hairline); margin: 32px 0; }
 
+/* ---------- blog ---------- */
+.post-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.post-item { padding: 28px 0; border-top: 1px solid var(--hairline); }
+.post-item:last-child { border-bottom: 1px solid var(--hairline); }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--muted); font-size: 0.8125rem; }
+.post-meta time { font-variant-numeric: tabular-nums; }
+.post-tags { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.post-tag { color: var(--muted); }
+.post-title { margin: 0 0 8px; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
+.post-title a { color: var(--text); text-decoration: none; }
+.post-title a:hover { color: var(--accent); }
+.post-excerpt { margin: 0; color: var(--text-2); max-width: 68ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.post-more { margin: 12px 0 0; }
+.post-more a { color: var(--link); text-decoration: none; font-size: 0.875rem; }
+
+.post-body { max-width: 68ch; }
+.post-body > h2 { margin: 56px 0 16px; font-size: 1.5rem; font-weight: 500; line-height: 1.4; }
+.post-body > h2:first-child { margin-top: 0; }
+.post-body p { color: var(--text); line-height: 1.75; }
+.post-figure { margin: 40px 0; }
+.post-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--hairline); background: var(--surface-low); }
+.post-figure.is-narrow img { max-width: 520px; margin-inline: auto; }
+.post-figure figcaption { margin-top: 12px; color: var(--muted); font-size: 0.8125rem; line-height: 1.6; text-align: center; }
+
 /* ---------- illustrations ---------- */
 /* 抽象示意：墨色窗口 + 一道琥珀划线。颜色跟着 token 走，没有紫色。 */
 .art-svg { width: 100%; max-width: 520px; height: auto; }
@@ -849,6 +873,10 @@ code, pre, kbd { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Me
   .get-dialog-panel { padding: 20px; }
   /* 窄屏徽章必然换到第二行，靠左站队才跟上面的版权行对齐。 */
   .footer-badges { justify-content: flex-start; }
+  .post-title { font-size: 1.125rem; }
+  .post-item { padding: 24px 0; }
+  .post-body > h2 { margin-top: 40px; }
+  .post-figure { margin: 32px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

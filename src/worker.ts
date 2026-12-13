@@ -1,5 +1,5 @@
-// 极薄的 Worker 入口：只做三件事 —— 裸域归一到 www、旧 WordPress 地址归一到首页、
-// 把访客国家写进结算页。
+// 极薄的 Worker 入口：只做四件事 —— 裸域归一到 www、/en/blog/* 归一到无前缀的
+// /blog/*、旧 WordPress 地址归一到首页、把访客国家写进结算页。
 //
 // 其余请求一律直接交给静态资源，不经过这里处理逻辑，
 // 所以静态站的性能和缓存行为保持不变。
@@ -86,6 +86,21 @@ function apexRedirect(url: URL): Response | null {
 }
 
 /**
+ * 英文站没有语言前缀（/pricing/、/blog/ 就是英文页），有人在别处看到
+ * `/en/blog/` 这种形状的地址时不该吃 404：301 到无前缀的同一页。
+ *
+ * 只收 /en/blog 这一支，不做通用的 /en/* 剥离 —— 站点从没有过 /en/ 前缀，
+ * 别的路径剥掉前缀反而会造出假的规范地址。
+ */
+function enBlogRedirect(url: URL): Response | null {
+  if (!/^\/en\/blog(\/.*)?$/.test(url.pathname)) return null;
+  // /en/blog 没有尾斜杠，剥完前缀是 /blog，要补成目录形状的 /blog/。
+  const path = url.pathname.slice(3);
+  const target = path === "/blog" ? "/blog/" : path;
+  return permanentRedirect(new URL(`${target}${url.search}`, url.origin).toString());
+}
+
+/**
  * 旧 WordPress 地址 → 首页（带语言前缀的归到该语言首页）。
  *
  * 匹配时容忍三件事，因为它们都是同一批旧地址在真实抓取里的变体：
@@ -139,7 +154,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    const redirect = apexRedirect(url) ?? legacyRedirect(url);
+    const redirect = apexRedirect(url) ?? enBlogRedirect(url) ?? legacyRedirect(url);
     if (redirect) return redirect;
 
     const isCheckoutPage = isCheckoutPath(url.pathname);

@@ -76,6 +76,30 @@ export function breadcrumbs(localePathHome: string, homeLabel: string, crumb: st
   </nav>`;
 }
 
+/**
+ * 多级面包屑：从首页一路到当前页。末节不带 href，用 aria-current 标出当前位置。
+ * 与 breadcrumbs() 分开而不是合并 —— 后者被五个产品页/法律页调用，
+ * 改它的签名会连带改动那些页面的输出，而它们一个字节都不该动。
+ */
+export function breadcrumbsTrail(
+  localePathHome: string,
+  homeLabel: string,
+  trail: Array<{ label: string; href?: string }>,
+): string {
+  const parts = [`<a href="${localePathHome}">${escapeHtml(homeLabel)}</a>`];
+  for (const step of trail) {
+    parts.push(`<span aria-hidden="true">/</span>`);
+    parts.push(
+      step.href
+        ? `<a href="${escapeHtml(step.href)}">${escapeHtml(step.label)}</a>`
+        : `<span aria-current="page">${escapeHtml(step.label)}</span>`,
+    );
+  }
+  return `<nav class="crumbs" aria-label="Breadcrumb">
+    ${parts.join("\n    ")}
+  </nav>`;
+}
+
 type IllustrationKind = "chrome" | "zotero" | "android";
 
 /**
