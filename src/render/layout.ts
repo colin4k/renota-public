@@ -225,9 +225,9 @@ function fullTitle(meta: PageMeta): string {
 }
 
 /**
- * 首页页脚的第三方收录徽章（原样嵌入，深色版）。
+ * 首页页脚的第三方收录徽章（原样嵌入，深浅各按其给定）。
  *
- * 三家都是「服务商给一段固定 HTML / 一个图片地址，贴上去换收录 / 曝光」：
+ * 五家都是「服务商给一段固定 HTML / 一个图片地址，贴上去换收录 / 曝光」：
  *
  * - ShapelessAI 会校验：服务端 HTML 里能搜到真实文本 "Featured on ShapelessAI"、
  *   一条指向 shapelessai.com/ai-tools/renota 的普通外链、且没有 rel="nofollow"。
@@ -238,8 +238,12 @@ function fullTitle(meta: PageMeta): string {
  * - LaunchNest 校验：页面里能找到徽章图、图外面套着指向 `/p/renota` 的回链、回链上
  *   没有 `nofollow` / `sponsored` / `ugc`。免费档用 `variant=listed`（「Listed on」），
  *   付费 Featured 才用 `variant=featured`。
+ * - KittyLaunch 给的是实时 SVG（`/api/public/badges/launch_badge.svg?style=pill&theme=light`），
+ *   外链带 `data-kittylaunch-badge="1"` 供对方识别 —— 图片地址与这个属性都不要改写。
+ * - PostYourStartup 同样是实时图（`/api/badge/renota?theme=light`），回链上的 `?ref=badge`
+ *   是对方的来源标记 —— 与 Zivvi 一样不能下载自托管。
  *
- * 三者都只在首页输出：多放一页就多一次到第三方的请求，而三家看的都是首页。
+ * 五者都只在首页输出：多放一页就多一次到第三方的请求，而五家看的都是首页。
  */
 const SHAPELESS_BADGE = `<a class="footer-badge" href="https://shapelessai.com/ai-tools/renota?utm_source=werenota.com" target="_blank" rel="noopener noreferrer" title="Renota - Featured on ShapelessAI" style="display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 20px 0 14px;border-radius:14px;background:#14181e;border:1.5px solid rgba(100,160,248,.38);box-sizing:border-box;text-decoration:none;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif;line-height:1"><img src="https://shapelessai.com/brand/logo-mark.png" alt="" width="54" height="30" style="display:block;height:30px;width:auto;filter:brightness(2.1) saturate(.8)"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:10px;font-weight:700;letter-spacing:.16em;color:#9aa0a8">FEATURED ON</span><span style="font-size:20px;font-weight:700;letter-spacing:-.02em;color:#f8f8f4">Shapeless<span style="color:#64a0f8">AI</span></span></span></a>`;
 
@@ -275,10 +279,10 @@ export function renderPage(meta: PageMeta): string {
       ? `
       <div class="footer-badges">
         ${SHAPELESS_BADGE}
-        ${ZIVVI_BADGE}
         ${LAUNCHNEST_BADGE}
-        ${KITTYLAUNCH_BADGE}
         ${POSTYOURSTARTUP_BADGE}
+        ${ZIVVI_BADGE}
+        ${KITTYLAUNCH_BADGE}
       </div>`
       : "";
 

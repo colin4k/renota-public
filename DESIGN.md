@@ -367,15 +367,17 @@ components:
 
 ### 目录徽章（第三方）
 
-首页页脚底行右侧的一行外链徽章（`src/render/layout.ts` 的 `SHAPELESS_BADGE`、`ZIVVI_BADGE` 与 `LAUNCHNEST_BADGE`），换收录与曝光的对价：
+首页页脚底行、版权行下方的一整块外链徽章（`src/render/layout.ts` 的 `SHAPELESS_BADGE`、`LAUNCHNEST_BADGE`、`POSTYOURSTARTUP_BADGE`、`ZIVVI_BADGE` 与 `KITTYLAUNCH_BADGE`），统一 56px 高、左对齐、行内行间 12px、容器上限 720px；≤640px 单列。
 
 - `shapelessai.com`「Featured on ShapelessAI」：深色卡，内联样式。
-- `zivvi.app`「Renota on Zivvi」：实时 SVG（`/badge/renota?theme=dark`），图里带当前 upvote 数。
 - `launchnest.io`「Listed on LaunchNest」：SVG（`/badge/renota.svg?variant=listed`，深色版），链接回 `https://launchnest.io/p/renota`。对方校验三件事：徽章图在页面上、外面包着回链、回链上没有 `nofollow`/`sponsored`/`ugc`。
+- `postyourstartup.com`「Featured on PostYourStartup」：实时图（`/api/badge/renota?theme=light`，原始 212×55），链接回 `https://postyourstartup.com/startup/renota?ref=badge`。
+- `zivvi.app`「Renota on Zivvi」：实时 SVG（`/badge/renota?theme=dark`，原始 220×54），图里带当前 upvote 数。
+- `kittylaunch.com`「Verified by KittyLaunch」：实时 SVG（`/api/public/badges/launch_badge.svg?style=pill&theme=light`，原始 296×76），链接回 `https://kittylaunch.com/p/renota?utm_source=badge`，带 `data-kittylaunch-badge="1"`。
 
-两者都是外部资产：内联样式、蓝调或紫调描边、大写宽字距的 `FEATURED ON` 都由对方给定，**不套本站 token**，也是上面「不用大写字母 + 宽字距做标签」的例外。不要改写它们的文案、`href` 或 `rel`：ShapelessAI 用「服务端 HTML 里的真实文本 + 一条普通外链」校验收录，改了就不算数；Zivvi 的 SVG 要留在对方域上，下载自托管会把 upvote 数冻住；LaunchNest 校验「有没有回链、回链带不带 `nofollow`」，图换成本地的就查不到。
+五者都是外部资产：内联样式、蓝调或紫调描边、大写宽字距的 `FEATURED ON` 都由对方给定，**不套本站 token**，也是上面「不用大写字母 + 宽字距做标签」的例外。不要改写它们的文案、`href` 或 `rel`：ShapelessAI 用「服务端 HTML 里的真实文本 + 一条普通外链」校验收录，改了就不算数；Zivvi 的 SVG 要留在对方域上，下载自托管会把 upvote 数冻住；LaunchNest 校验「有没有回链、回链带不带 `nofollow`」，图换成本地的就查不到。KittyLaunch 与 PostYourStartup 同理：图与文案由对方给定，链接里的 `theme` / `style` / `variant` / `ref` 参数不可改写。
 
-整组只出现在首页：每多一页输出，就多一次到第三方的请求。窄屏随 flex 换行，徽章本身不缩放。
+整组只出现在首页：每多一页输出，就多一次到第三方的请求。统一 56px 高、按原始比例缩放；容器上限 720px（一行最多三枚）、换行左对齐；≤640px 单列。
 
 ## Do's and Don'ts
 
