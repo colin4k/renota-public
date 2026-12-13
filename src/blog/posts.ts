@@ -77,40 +77,40 @@ export const posts: readonly BlogPost[] = [
         tags: ["Knowledge management", "AI reading", "Second brain"],
         images: [
           {
-            file: "fig3-context.png",
+            file: "fig3-context-en.png",
             alt: "Side-by-side answers to the same question: a generic answer on the left, an answer built from my own notes on the right",
             width: 1200,
             height: 591,
           },
           {
-            file: "fig1-dikw.png",
+            file: "fig1-dikw-en.png",
             alt: "The DIKW pyramid: data, information, knowledge and wisdom — the higher the layer, the more it depends on personal judgment",
             width: 1200,
             height: 1147,
           },
           {
-            file: "fig2-flywheel.png",
+            file: "fig2-flywheel-en.png",
             alt: "The knowledge compounding flywheel: read, keep, ask, write — each turn leaves the knowledge base a little thicker",
             width: 1200,
-            height: 731,
+            height: 677,
           },
           {
-            file: "renota-toolbar.png",
-            alt: "The toolbar that appears when I select text on a page: explain, challenge, translate, or save to my knowledge base",
+            file: "renota-toolbar-en.png",
+            alt: "The toolbar that appears when I select text on a page: understand, challenge, translate, or save to my knowledge base",
             width: 1204,
-            height: 786,
+            height: 820,
           },
           {
-            file: "renota-ai.png",
+            file: "renota-ai-en.png",
             alt: "Asking the AI in the sidebar: the answer cites numbered sources, and one click returns to the excerpt I saved",
             width: 484,
-            height: 1099,
+            height: 1226,
           },
           {
-            file: "renota-settings.png",
-            alt: "Settings has three fields only — model provider, API key, interface language; the local knowledge base works without them",
+            file: "renota-settings-en.png",
+            alt: "Settings: model provider, API key and interface language — the local knowledge base works without them",
             width: 484,
-            height: 1050,
+            height: 1631,
           },
         ],
       },
@@ -252,6 +252,19 @@ export function assertBlogAssets(): void {
       const undeclared = [...referencedSet].filter((file) => !declared.includes(file));
       if (missing.length > 0) fail(`${post.slug}/${locale} 注册表里的图没在正文出现：${missing.join(", ")}`);
       if (undeclared.length > 0) fail(`${post.slug}/${locale} 正文用了没登记的图：${undeclared.join(", ")}`);
+
+      // 语言与文件名绑定：英文图必须带 -en，中文图必须不带。
+      // 只校验「集合相等」防不住「英文 edition 又指回中文图」这类回退，
+      // 那条路径的集合仍然相等、文件也存在，构建会静默通过。
+      for (const file of declared) {
+        const isEnglishAsset = file.endsWith("-en.png");
+        if (locale === "en" && !isEnglishAsset) {
+          fail(`${post.slug}/en 的 ${file} 不是英文版（basename 须以 -en.png 结尾）`);
+        }
+        if (locale !== "en" && isEnglishAsset) {
+          fail(`${post.slug}/${locale} 的 ${file} 是英文版（非英文 edition 不得引用 -en.png）`);
+        }
+      }
 
       for (const image of edition.images) {
         if (!(image.width > 0) || !(image.height > 0)) {

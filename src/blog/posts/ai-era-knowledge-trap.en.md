@@ -46,7 +46,7 @@ That hit me. Not because it was smart, but because **those three lines were mine
 
 And then it clicked. With the first question, AI gave me the average — correct, complete, fitting everyone, and therefore having nothing to do with me. The second question had an answer not because the AI got stronger, but because I finally handed it "me."
 
-![Figure 3](images/fig3-context.png)
+![Figure 3](images/fig3-context-en.png)
 
 *Figure 3｜Same question, two kinds of context. On the left, the average; on the right, my answer.*
 
@@ -59,7 +59,7 @@ I went through a fair amount of material around then, and only discovered that k
 - **Knowledge**: connected to me, callable at any moment;
 - **Wisdom**: knowing what's worth doing and what isn't.
 
-![Figure 1](images/fig1-dikw.png)
+![Figure 1](images/fig1-dikw-en.png)
 
 *Figure 1｜The higher up, the less I can count on AI. The bottom two layers it does fast and cheap; the top two I have to grow myself.*
 
@@ -83,7 +83,7 @@ Psychology calls this **cognitive offloading** — people hand off the things th
 
 The place you should be offloading to is a base you can dig back into, quote, and call on again.
 
-![Figure 2](images/fig2-flywheel.png)
+![Figure 2](images/fig2-flywheel-en.png)
 
 *Figure 2｜Read, keep, ask, write. Go around once and it gets a little thicker — that's the "compounding" I came to understand later.*
 
@@ -156,11 +156,11 @@ To be clear up front: I didn't start out with this workflow. I built it by stepp
 
 I now use a tool called **Renota** (link at the end). It has three entry points: highlighting text in the browser, reading PDFs and EPUBs in Zotero, and selecting an area of the screen on my phone. Each works on its own; sign in to the same account and turn on sync, and the same excerpts follow me around.
 
-![Figure 4](images/renota-toolbar.png)
+![Figure 4](images/renota-toolbar-en.png)
 
 *Figure 4｜Highlight a passage on a web page and you can understand it, question it, translate it right there, then keep it. This is the entry point I use most.*
 
-![Figure 5](images/renota-ai.png)
+![Figure 5](images/renota-ai-en.png)
 
 *Figure 5｜Hit "Ask AI" on the same passage and the sidebar has already read what I've saved; the answer comes back with citations [1][2], and one click takes you back to the original entry.*
 
@@ -176,7 +176,7 @@ I use it mainly because a few small things happen to line up with my particular 
 
 **Data stays on my device by default.** With my own API Key, requests go from my device straight to the provider I chose; cloud sync is optional, syncs only knowledge entries, and never uploads the key.
 
-![Figure 6](images/renota-settings.png)
+![Figure 6](images/renota-settings-en.png)
 
 *Figure 6｜The settings are just these few: which model to connect, which Key to use, what language the interface shows. You can use it without filling any of them in — the few hundred excerpts saved locally are still searchable.*
 
