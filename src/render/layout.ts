@@ -247,6 +247,10 @@ const ZIVVI_BADGE = `<a class="footer-badge" href="https://zivvi.app/apps/renota
 
 const LAUNCHNEST_BADGE = `<a class="footer-badge" href="https://launchnest.io/p/renota" target="_blank" rel="noopener"><img src="https://launchnest.io/badge/renota.svg?variant=listed" alt="Renota on LaunchNest" width="220" height="56" /></a>`;
 
+const KITTYLAUNCH_BADGE = `<a class="footer-badge" href="https://kittylaunch.com/p/renota?utm_source=badge" target="_blank" rel="noopener"><img src="https://kittylaunch.com/api/public/badges/launch_badge.svg?style=pill&theme=light" width="296" height="76" alt="Renota, Verified by KittyLaunch" data-kittylaunch-badge="1" /></a>`;
+
+const POSTYOURSTARTUP_BADGE = `<a class="footer-badge" href="https://postyourstartup.com/startup/renota?ref=badge" target="_blank" rel="noopener"><img src="https://postyourstartup.com/api/badge/renota?theme=light" alt="Featured on PostYourStartup" width="212" height="55" /></a>`;
+
 
 export function renderPage(meta: PageMeta): string {
   const c = content(meta.locale);
@@ -273,6 +277,8 @@ export function renderPage(meta: PageMeta): string {
         ${SHAPELESS_BADGE}
         ${ZIVVI_BADGE}
         ${LAUNCHNEST_BADGE}
+        ${KITTYLAUNCH_BADGE}
+        ${POSTYOURSTARTUP_BADGE}
       </div>`
       : "";
 
@@ -312,7 +318,7 @@ export function renderPage(meta: PageMeta): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(title)}</title>
+${meta.page === "home" && meta.locale === "en" ? `  <meta name="bizalt-site-verification" content="2e76bd7c2dae7b09941259e7fca3900d">\n` : ""}  <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(meta.description)}">
   <link rel="canonical" href="${canonical}">
 ${hreflangTags}
