@@ -671,6 +671,7 @@ export const zhTW: Content = {
         "換一台裝置登入，接著讀、接著問",
         "刪除也會同步，不會在另一台裝置上冒出來",
         "雲端 MCP：讓 Claude Code、Cursor 等 agent 讀到跨裝置同步的知識庫",
+        "3 天免費試用，隨時取消",
       ],
       cta: "訂閱 Pro",
     },

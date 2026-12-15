@@ -13,6 +13,7 @@
     "design:tokens": "designmd export --format css-vars --prefix rn DESIGN.md",
     "crx:sync": "node scripts/sync-crx.mjs",
     "indexnow": "node scripts/indexnow.mjs",
+    "og:blog": "tsx scripts/blog-og.ts",
     "deploy": "if [ -f .env ]; then set -a; . ./.env; set +a; fi; npm run build && npx cf build && npx cf deploy --prebuilt && npm run indexnow"
   },
   "devDependencies": {

@@ -73,7 +73,7 @@ export const ko: Content = {
         "선택한 텍스트를 설명하고 분석하고 반박하고 번역해 내 지식 베이스에 저장한 뒤 질문합니다. 로컬 우선이며 OpenAI, DeepSeek, OpenRouter와 호환 API를 지원합니다.",
     },
     zotero: {
-      title: "Renota Zotero 플러그인 — EPUB와 PDF를 읽는 AI 도우미",
+      title: "Zotero(조테로) AI 플러그인 — EPUB·PDF 읽기 · Renota",
       description:
         "Zotero 리더에서 설명, 책 내 검색, 스포일러 방지를 사용하며 책을 읽습니다. 밑줄과 노트는 Zotero에 남고 나중에 검색할 수 있습니다.",
     },
@@ -673,6 +673,7 @@ export const ko: Content = {
         "새 기기에서 로그인하고 계속 읽고 계속 질문",
         "삭제도 함께 동기화되어 다른 기기에서 되살아나지 않습니다",
         "클라우드 MCP: Claude Code, Cursor 등 에이전트가 기기 간 동기화된 지식 베이스를 읽음",
+        "3일 무료 체험, 언제든지 해지",
       ],
       cta: "구독하기",
     },

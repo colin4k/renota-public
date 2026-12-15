@@ -154,7 +154,7 @@ All of these are warehouses. And a warehouse's defining feature is: the stuff is
 
 To be clear up front: I didn't start out with this workflow. I built it by stepping in holes.
 
-I now use a tool called **Renota** (link at the end). It has three entry points: highlighting text in the browser, reading PDFs and EPUBs in Zotero, and selecting an area of the screen on my phone. Each works on its own; sign in to the same account and turn on sync, and the same excerpts follow me around.
+I now use a tool called **Renota** (link at the end). It has three entry points: highlighting text in the browser with the [Renota Chrome extension](/chrome/), reading PDFs and EPUBs in Zotero with [Renota for Zotero (EPUB & PDF)](/zotero/), and selecting an area of the screen on my phone. Each works on its own; sign in to the same account and turn on sync, and the same excerpts follow me around.
 
 ![Figure 4](images/renota-toolbar-en.png)
 
@@ -172,7 +172,7 @@ I use it mainly because a few small things happen to line up with my particular 
 
 **Answers come with numbered citations.** When it finishes it gives citations, and every number clicks back to the original entry. AI can summarize for me, but it can't vouch for me — I have to be able to go back and look.
 
-**It plugs into my other AI tools.** Through MCP, Claude Code or Cursor can search what I've saved, read-only, without me pasting paragraphs into prompts one at a time.
+**It plugs into my other AI tools.** Through [MCP](/#mcp), Claude Code or Cursor can search what I've saved, read-only, without me pasting paragraphs into prompts one at a time.
 
 **Data stays on my device by default.** With my own API Key, requests go from my device straight to the provider I chose; cloud sync is optional, syncs only knowledge entries, and never uploads the key.
 

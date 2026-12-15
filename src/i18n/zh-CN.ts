@@ -62,17 +62,17 @@ export const zhCN: Content = {
       description: "使用睿记的服务条款：内容归属、API Key、可接受使用、服务可用性与责任范围。",
     },
     home: {
-      title: "睿记 Renota — Chrome、Zotero 与手机的 AI 阅读助手",
+      title: "睿记 Renota — AI 阅读助手与私有知识库",
       description:
         "睿记把你在 Chrome、Zotero 和手机上读到的东西汇成一份私有知识库，可以随时提问。自带 API Key，数据默认留在本地。",
     },
     chrome: {
-      title: "睿记 Chrome 扩展 — 带着你笔记的 AI 阅读助手",
+      title: "睿记 Chrome 扩展 — AI 阅读助手，本地优先",
       description:
         "选中网页文字即可解释、分析、质疑、翻译，一键存入自己的知识库，再对知识库提问。本地优先，支持 OpenAI、DeepSeek、OpenRouter 及任何兼容接口。",
     },
     zotero: {
-      title: "睿记 Zotero 插件 — 读 EPUB 与 PDF 书籍的 AI 助手",
+      title: "睿记 Zotero 插件 — AI 插件，读 EPUB 与 PDF",
       description:
         "这个 Zotero 插件让你在阅读器里边读边问：解释、书内检索、防剧透、前情回顾与本章摘要。划线和笔记可存回 Zotero，也能进知识库日后检索。",
     },
@@ -669,6 +669,7 @@ export const zhCN: Content = {
         "换一台设备登录，接着读、接着问",
         "删除也会同步，不会在另一台设备上冒出来",
         "云端 MCP：让 Claude Code、Cursor 等 agent 读到跨设备同步的知识库",
+        "3 天免费试用，随时取消",
       ],
       cta: "订阅 Pro",
     },

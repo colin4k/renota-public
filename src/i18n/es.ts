@@ -673,6 +673,7 @@ export const es: Content = {
         "Inicia sesión en un dispositivo nuevo y sigue leyendo, sigue preguntando",
         "Las eliminaciones también se sincronizan, así que nada reaparece en otro dispositivo",
         "MCP en la nube: Claude Code, Cursor y otros agentes leen la base sincronizada entre tus dispositivos",
+        "3 días de prueba gratuita, cancela cuando quieras",
       ],
       cta: "Suscribirse",
     },

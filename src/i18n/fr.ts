@@ -673,6 +673,7 @@ export const fr: Content = {
         "Connectez-vous sur un nouvel appareil et continuez à lire, à interroger",
         "Les suppressions sont synchronisées aussi : rien ne réapparaît sur un autre appareil",
         "MCP cloud : Claude Code, Cursor et d'autres agents lisent la base synchronisée entre vos appareils",
+        "Essai gratuit de 3 jours, résiliable à tout moment",
       ],
       cta: "S'abonner",
     },
