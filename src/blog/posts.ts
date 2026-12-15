@@ -70,9 +70,9 @@ export const posts: readonly BlogPost[] = [
     locales: {
       en: {
         body: "ai-era-knowledge-trap.en.md",
-        title: "Knowledge Base, Rebuilt: 3,000 Screenshots Later",
+        title: "Personal Knowledge Base, Rebuilt After 3,000 Screenshots",
         description:
-          "Three years of screenshots, none of it usable. How I rebuilt my knowledge base — knowledge management as connection and retrieval, not hoarding.",
+          "Three years of screenshots, none usable. How I rebuilt my personal knowledge base — personal knowledge management as connection and retrieval, not hoarding.",
         lede: "Three years of saving, and I never opened any of it again. The problem was never saving — it was whether I could ask.",
         tags: ["Knowledge management", "AI reading", "Second brain"],
         images: [
@@ -159,6 +159,171 @@ export const posts: readonly BlogPost[] = [
             height: 1050,
           },
         ],
+      },
+    },
+  },
+  {
+    slug: "zotero-ai-plugin-guide",
+    date: "2026-12-15",
+    locales: {
+      en: {
+        body: "zotero-ai-plugin-guide.en.md",
+        title: "How to Choose a Zotero AI Plugin: EPUB, PDF, Spoilers and Where Your Key Lives",
+        description:
+          "EPUB, PDF, spoilers and API keys: the questions worth asking before you install a Zotero AI plugin.",
+        lede: "The questions worth asking before installing a Zotero AI plugin — EPUB support, spoiler protection, and where your API key lives.",
+        tags: ["Zotero", "AI reading", "EPUB", "PDF"],
+        images: [],
+      },
+      "zh-CN": {
+        body: "zotero-ai-plugin-guide.zh-CN.md",
+        title: "如何挑选 Zotero AI 插件：EPUB、PDF、防剧透与 API Key",
+        description:
+          "装 Zotero AI 插件前先问清楚：EPUB、PDF、防剧透、API Key 放在哪，以及答案能不能写回 Zotero。",
+        lede: "装任何 Zotero AI 插件之前，先把这几件事问清楚：EPUB、防剧透，以及 API Key 放在哪儿。",
+        tags: ["Zotero", "AI 阅读", "EPUB", "PDF"],
+        images: [],
+      },
+    },
+  },
+  {
+    slug: "reading-epub-in-zotero-ai",
+    date: "2026-12-15",
+    locales: {
+      en: {
+        body: "reading-epub-in-zotero-ai.en.md",
+        title: "Reading EPUB Books in Zotero with AI: Explanations, Recaps and In-Book Search",
+        description:
+          "How AI reading works for EPUB books in Zotero: explanations, chapter recaps and in-book search without spoilers.",
+        lede: "How AI reading works for EPUB books in Zotero: explanations, chapter recaps and in-book search that stay behind your reading position.",
+        tags: ["Zotero", "EPUB", "AI reading"],
+        images: [],
+      },
+      "zh-CN": {
+        body: "reading-epub-in-zotero-ai.zh-CN.md",
+        title: "用 AI 在 Zotero 里读 EPUB 书籍：解释、前情回顾与书内检索",
+        description: "在 Zotero 里用 AI 读 EPUB：解释、前情回顾与书内检索，以及为什么 EPUB 的章节结构很重要。",
+        lede: "在 Zotero 里用 AI 读 EPUB：解释、前情回顾与书内检索，它们都只基于你读到位置之前的内容。",
+        tags: ["Zotero", "EPUB", "AI 阅读"],
+        images: [],
+      },
+    },
+  },
+  {
+    slug: "personal-knowledge-base-vs-second-brain",
+    date: "2026-12-15",
+    locales: {
+      en: {
+        body: "personal-knowledge-base-vs-second-brain.en.md",
+        title: "Personal Knowledge Base vs. Second Brain: What Actually Makes Saved Notes Useful",
+        description:
+          "Personal knowledge base or second brain? The difference is whether you can ask what you saved — and get answers back.",
+        lede: "A second brain stores everything. A personal knowledge base lets you ask it questions — and the difference is what makes saved notes useful.",
+        tags: ["knowledge management", "personal knowledge base", "second brain"],
+        images: [],
+      },
+      "zh-CN": {
+        body: "personal-knowledge-base-vs-second-brain.zh-CN.md",
+        title: "个人知识库与第二大脑：什么样的收藏才算有用",
+        description: "个人知识库与第二大脑有什么区别？关键不在存了多少，而在能不能被检索、被提问。",
+        lede: "第二大脑什么都存；个人知识库则要能回答你的问题——这个区别决定了存下来的笔记是否有用。",
+        tags: ["知识管理", "个人知识库", "第二大脑"],
+        images: [],
+      },
+    },
+  },
+  {
+    slug: "personal-knowledge-management-ai-era",
+    date: "2026-12-15",
+    locales: {
+      en: {
+        body: "personal-knowledge-management-ai-era.en.md",
+        title: "Personal Knowledge Management in the AI Era: A Practical Starter Guide",
+        description:
+          "A practical starter guide to personal knowledge management in the AI era: capture, connect, ask and delete.",
+        lede: "A practical path through personal knowledge management in the AI era: capture, connect, ask and delete.",
+        tags: ["knowledge management", "personal knowledge base", "AI reading"],
+        images: [],
+      },
+      "zh-CN": {
+        body: "personal-knowledge-management-ai-era.zh-CN.md",
+        title: "AI 时代的个人知识管理：一份入门指南",
+        description: "AI 时代的个人知识管理入门：怎么收集、整理、提问和删除，才能让知识库真正有用。",
+        lede: "AI 时代的个人知识管理入门：怎么收集、整理、提问和删除，才能让知识库真正有用。",
+        tags: ["知识管理", "个人知识库", "AI 阅读"],
+        images: [],
+      },
+    },
+  },
+  {
+    slug: "local-first-ai-reading",
+    date: "2026-12-15",
+    locales: {
+      en: {
+        body: "local-first-ai-reading.en.md",
+        title: "Local-First AI Reading: Why Your Notes and API Key Should Stay on Your Device",
+        description:
+          "Local-first AI reading: your notes and API key stay on your device, and only what you ask is sent to your model.",
+        lede: "Local-first means your notes and API key stay on your device, and only the request you make leaves it.",
+        tags: ["local-first", "privacy", "AI reading"],
+        images: [],
+      },
+      "zh-CN": {
+        body: "local-first-ai-reading.zh-CN.md",
+        title: "本地优先的 AI 阅读：笔记与 API Key 应该留在你的设备上",
+        description:
+          "本地优先的 AI 阅读为什么重要：笔记留在设备上，API Key 不上传，只有你发起的请求才离开本机。",
+        lede: "本地优先意味着笔记和 API Key 都留在你的设备上，只有你主动发起的请求才离开它。",
+        tags: ["本地优先", "隐私", "AI 阅读"],
+        images: [],
+      },
+    },
+  },
+  {
+    slug: "connect-knowledge-base-to-claude-code-cursor",
+    date: "2026-12-15",
+    locales: {
+      en: {
+        body: "connect-knowledge-base-to-claude-code-cursor.en.md",
+        title: "Connect Your Knowledge Base to Claude Code or Cursor with MCP",
+        description:
+          "How to connect your Renota knowledge base to Claude Code or Cursor over MCP — cloud endpoint or local server.",
+        lede: "Two read-only routes from Renota to Claude Code and Cursor: a cloud endpoint on Pro, or the open-source local server.",
+        tags: ["MCP", "knowledge base", "Claude Code", "Cursor"],
+        images: [],
+      },
+      "zh-CN": {
+        body: "connect-knowledge-base-to-claude-code-cursor.zh-CN.md",
+        title: "用 MCP 把知识库接到 Claude Code 或 Cursor",
+        description:
+          "用 MCP 把睿记知识库接到 Claude Code 或 Cursor：云端地址与本地开源服务器两条路都只读。",
+        lede: "从睿记到 Claude Code 与 Cursor 有两条只读路线：Pro 的云端端点，或开源的本地服务器。",
+        tags: ["MCP", "知识库", "Claude Code", "Cursor"],
+        images: [],
+      },
+    },
+  },
+  {
+    slug: "zotero-highlights-to-searchable-knowledge",
+    date: "2026-12-15",
+    locales: {
+      en: {
+        body: "zotero-highlights-to-searchable-knowledge.en.md",
+        title: "Turning Zotero Highlights and Annotations into Searchable Knowledge",
+        description:
+          "How Zotero highlights and annotations become searchable knowledge: mirrored into a local knowledge base with citations.",
+        lede: "Zotero holds the highlights; the knowledge base makes them findable. How mirrored annotations stay searchable and citable.",
+        tags: ["Zotero", "annotations", "knowledge base"],
+        images: [],
+      },
+      "zh-CN": {
+        body: "zotero-highlights-to-searchable-knowledge.zh-CN.md",
+        title: "把 Zotero 高亮与批注变成可检索的知识",
+        description:
+          "把 Zotero 的高亮和批注变成可检索的知识：本地建索引、可引用，并且留在 Zotero 里。",
+        lede: "高亮留在 Zotero，知识库让它能被找到：镜像过来的批注如何保持可检索、可引用。",
+        tags: ["Zotero", "批注", "知识库"],
+        images: [],
       },
     },
   },

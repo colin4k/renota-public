@@ -62,19 +62,19 @@ export const en = {
         "The terms that govern your use of Renota: your content, your API keys, acceptable use, availability, and liability.",
     },
     home: {
-      title: "Renota — AI reading assistant for Chrome, Zotero and Android",
+      title: "Renota — AI Reading Assistant & Private Knowledge Base",
       description:
-        "Renota turns what you read in Chrome, in Zotero and on Android into one private knowledge base you can ask questions to. Bring your own API key.",
+        "Renota is an AI reading assistant for Chrome, Zotero and Android. Save what you read into one private, local-first personal knowledge base you can ask questions to — with your own API key.",
     },
     chrome: {
-      title: "Renota for Chrome — an AI reading assistant with your own notes",
+      title: "AI Reading Assistant Chrome Extension · Renota",
       description:
         "Explain, analyze, challenge and translate any selected text, save it to your own knowledge base, and ask that library questions. Local-first, works with OpenAI, DeepSeek, OpenRouter or any compatible API.",
     },
     zotero: {
-      title: "Renota for Zotero — an AI plugin for reading EPUB and PDF books",
+      title: "Zotero AI Plugin for EPUB & PDF Reading · Renota",
       description:
-        "A Zotero plugin that reads with you: explanations, in-book search and spoiler protection for EPUB and PDF books. Passages and notes stay in Zotero.",
+        "A Zotero AI plugin for EPUB and PDF books: explanations grounded in what you've read, in-book search, chapter recaps and spoiler protection. Highlights and notes stay in Zotero.",
     },
     android: {
       title: "Renota for Android — a floating AI reader for any app",
@@ -87,12 +87,12 @@ export const en = {
         "What Renota stores on your device, what leaves it, when cloud sync uploads anything, and how to delete it.",
     },
     pricing: {
-      title: "Pricing — free apps, paid cloud sync",
+      title: "Renota Pricing: Free Apps, Pro Cloud Sync & MCP",
       description:
         "Renota is free with your own API key. Cloud sync across the browser, Zotero and your phone is US$9.90 per month. Cancel anytime.",
     },
     faq: {
-      title: "FAQ — Renota, the AI reading assistant for Chrome, Zotero and Android",
+      title: "Renota FAQ: AI Reading Assistant, Zotero Plugin & MCP",
       description: "What Renota is, why it fits researchers and students, what the Zotero plugin does, what it costs, and how to connect it to Claude Code or Cursor.",
     },
   },
@@ -263,7 +263,7 @@ export const en = {
   /* Zotero 页专用的一段选购指南：插件这个品类里用户真正会问的问题，
      也是「zotero plugin epub」「zotero ai plugin api key」这类长尾词的落点。 */
   zoteroGuide: {
-    title: "How to choose a Zotero AI plugin",
+    title: "How to choose a Zotero AI plugin (EPUB & PDF)",
     intro:
       "There are dozens of Zotero plugins, and several now put a model inside the reader. These are the questions worth asking before you install one.",
     items: [
@@ -441,7 +441,7 @@ export const en = {
             body: "Get a reminder of what happened so far, or a summary of the chapter you just finished, built from text before your position.",
           },
           {
-            title: "Your annotations become knowledge",
+            title: "Your Zotero annotations become knowledge",
             body: "Highlights made in Zotero are mirrored into the knowledge base as they are created, so they can be searched and cited later.",
           },
           {
@@ -674,6 +674,7 @@ export const en = {
         "Sign in on a new device and keep reading, keep asking",
         "Deletions sync too, so nothing reappears on another device",
         "Cloud MCP: let Claude Code, Cursor and other agents read what syncs across your devices",
+        "3-day free trial, cancel anytime",
       ],
       cta: "Subscribe",
     },

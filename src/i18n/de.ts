@@ -73,7 +73,7 @@ export const de: Content = {
         "Auswahl erklären, analysieren, hinterfragen, übersetzen und in Ihre Wissensdatenbank speichern. Local-First, mit OpenAI, DeepSeek, OpenRouter oder eigener API.",
     },
     zotero: {
-      title: "Renota für Zotero — ein KI-Plugin zum Lesen von EPUB- und PDF-Büchern",
+      title: "Zotero KI-Plugin für EPUB & PDF · Renota",
       description:
         "Ein Zotero-Plugin, das mitliest: Erklärungen, Suche im Buch und Spoilerschutz für EPUB und PDF. Passagen und Notizen bleiben in Zotero.",
     },
@@ -673,6 +673,7 @@ export const de: Content = {
         "Auf einem neuen Gerät anmelden und weiterlesen, weiterfragen",
         "Löschungen werden mit synchronisiert, damit auf einem anderen Gerät nichts wieder auftaucht",
         "Cloud-MCP: Claude Code, Cursor und andere Agenten lesen die zwischen Ihren Geräten synchronisierte Datenbank",
+        "3 Tage kostenlose Testphase, jederzeit kündbar",
       ],
       cta: "Abonnieren",
     },

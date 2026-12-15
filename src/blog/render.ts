@@ -145,7 +145,7 @@ ${items}
     </section>`;
 
   // H1 与 <title> 刻意不同：H1 给人读，<title> 吃关键词。
-  const title = locale === "zh-CN" ? `Blog：${ui.listSeoTitle}` : `Blog: ${ui.listSeoTitle}`;
+  const title = ui.listSeoTitle;
 
   return {
     path: listPath,

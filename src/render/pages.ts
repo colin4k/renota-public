@@ -3,6 +3,8 @@
 import { site, type ProductKey } from "../site.js";
 import { content, type Content } from "../i18n/index.js";
 import { pagePath, pageUrl, type Locale } from "../i18n/locales.js";
+import { isBlogLocale, blogPostPath } from "../blog/paths.js";
+import { blogText } from "../blog/i18n.js";
 import { escapeHtml, type PageMeta } from "./layout.js";
 import {
   breadcrumbs,
@@ -17,6 +19,10 @@ import {
 } from "./ui.js";
 
 export type { PageMeta };
+
+function blogLead(parts: { before: string; link: string; after: string }, href: string): string {
+  return `<p class="body-text">${escapeHtml(parts.before)}<a href="${href}">${escapeHtml(parts.link)}</a>${escapeHtml(parts.after)}</p>`;
+}
 
 function faqJsonLd(items: Array<{ q: string; a: string }>): unknown {
   return {
@@ -111,7 +117,7 @@ export function renderHome(locale: Locale): PageMeta {
       d.products.title,
       `<div class="grid products">
       ${cards}
-      </div>`,
+      </div>${isBlogLocale(locale) ? blogLead(blogText(locale).homeGuide, blogPostPath(locale, "ai-era-knowledge-trap")) : ""}`,
       { id: "products", lede: d.products.intro },
     )}
 
@@ -159,7 +165,7 @@ export function renderHome(locale: Locale): PageMeta {
         "@context": "https://schema.org",
         "@type": "WebSite",
         name: c.siteName,
-        alternateName: "Renota",
+        alternateName: locale === "zh-TW" ? "睿記 Renota" : "睿记 Renota",
         url: pageUrl(locale, "home"),
         inLanguage: locale,
         description: c.seo.home.description,
@@ -273,7 +279,18 @@ export function renderProduct(locale: Locale, page: ProductKey): PageMeta {
 
     ${section(c.common.highlights, featureGrid(p.highlights), { alt: true })}
 
-    ${section(p.features.title, featureGrid(p.features.items), { id: "features" })}
+    ${section(
+      p.features.title,
+      `${featureGrid(p.features.items)}${
+        isBlogLocale(locale) && (page === "chrome" || page === "zotero")
+          ? blogLead(
+              page === "chrome" ? blogText(locale).productGuide.chrome : blogText(locale).productGuide.zotero,
+              blogPostPath(locale, "ai-era-knowledge-trap"),
+            )
+          : ""
+      }`,
+      { id: "features" },
+    )}
 
     ${section(p.steps.title, steps(p.steps.items))}
 
