@@ -38,9 +38,7 @@ export function renderAccount(locale: Locale): PageMeta {
           <p class="panel-lede">${escapeHtml(a.signedOut.body)}</p>
 
           <div id="google-row" hidden>
-            <a class="btn provider-btn" id="google-signin" href="${escapeHtml(API_BASE)}/v1/auth/google?next=${encodeURIComponent(
-              `${site.url}${pagePath(locale, "account")}`,
-            )}">
+            <a class="btn provider-btn" id="google-signin" href="${escapeHtml(API_BASE)}/v1/auth/google">
               <svg class="provider-icon" viewBox="0 0 48 48" aria-hidden="true" width="18" height="18">
                 <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.8 6c1.9-5.6 7.1-9.8 13.7-9.8z"/>
                 <path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.1 5.4-4.5 7l7.6 5.9c4.4-4.1 6.6-10.1 6.6-17.4z"/>
@@ -194,6 +192,24 @@ export function renderAccount(locale: Locale): PageMeta {
 const ACCOUNT_SCRIPT = String.raw`
 (function () {
   var API = "__API_BASE__";
+  // 登录回跳：只接受同源账号页与 translate.werenota.com。
+  // 说明：这里的 new URL(raw, location.origin) 允许同源相对路径（便于本地/预览联调），
+  // 只是前端初筛；最终是否回跳仍以 renota-cloud 的白名单为准。
+  function safeNext(raw) {
+    if (!raw) return "";
+    try {
+      var u = new URL(raw, location.origin);
+      if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+      var allowed = [location.origin, "https://translate.werenota.com"];
+      return allowed.indexOf(u.origin) === -1 ? "" : u.toString();
+    } catch (_e) { return ""; }
+  }
+  var nextRaw = new URLSearchParams(location.search).get("next");
+  var nextTarget = safeNext(nextRaw);
+  var googleLink = document.getElementById("google-signin");
+  if (googleLink) {
+    googleLink.href = API + "/v1/auth/google" + (nextTarget ? "?next=" + encodeURIComponent(nextTarget) : "");
+  }
   var dict = JSON.parse(document.getElementById("account-i18n").textContent);
   var statusEl = document.getElementById("account-status");
   var outEl = document.getElementById("signed-out");
@@ -622,7 +638,8 @@ const ACCOUNT_SCRIPT = String.raw`
   if (params.get("welcome")) showStatus(dict.welcome, "ok");
   if (params.get("error")) showStatus(errorText(params.get("error")), "err");
   if (params.toString()) {
-    history.replaceState(null, "", location.pathname);
+    var keep = nextTarget ? "?next=" + encodeURIComponent(nextTarget) : "";
+    history.replaceState(null, "", location.pathname + keep);
   }
 
   form.addEventListener("submit", function (event) {
@@ -635,7 +652,7 @@ const ACCOUNT_SCRIPT = String.raw`
     noteEl.hidden = false;
     noteEl.textContent = dict.sending;
 
-    api("/v1/auth/link", { method: "POST", body: JSON.stringify({ email: email }) })
+    api("/v1/auth/link", { method: "POST", body: JSON.stringify({ email: email, next: nextTarget || undefined }) })
       .then(function (res) {
         return res.json().then(function (body) {
           if (res.ok) {
