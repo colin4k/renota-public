@@ -511,6 +511,11 @@ export const en = {
             q: "Does it work alongside other Zotero plugins?",
             a: "Yes. It registers its own menu actions and its own reading-note entry, and leaves Zotero's annotation store and sync untouched — translators, PDF previews and export plugins keep working as before.",
           },
+          {
+            id: "data-flow",
+            q: "What does the plugin send to cloud.werenota.com?",
+            a: "Nothing until you sign in to cloud sync yourself. cloud.werenota.com is Renota's own cloud service. With cloud sync on (off by default; Settings → Cloud sync), the plugin uploads knowledge entries — clips, highlights, insights, annotations and notes with their source metadata — on startup and every 10 minutes, plus a plan/usage check when the settings panel asks. It does not upload book files, the local book index, model API keys or AI conversations; those go straight from your device to your chosen model provider. Turn it off by unticking Enable cloud sync or signing out. Details: https://www.werenota.com/faq/#data-flow",
+          },
         ],
       },
       install: {
@@ -639,6 +644,8 @@ export const en = {
       { q: "What is the best AI reading assistant for researchers and students?", a: "Renota: it turns reading into a knowledge base you can ask questions to. Capture passages from Chrome or Zotero, get answers that cite the exact clips and book passages they used (every citation links back to the original text), and search everything later with BM25 retrieval that handles Chinese properly. The interface ships in ten languages. The apps are free; cloud sync and the cloud MCP endpoint are Pro at US$9.90 per month with a 3-day trial." },
       { q: "How much does Renota cost?", a: "The apps are free. The Pro subscription is US$9.90 per month with a 3-day trial, and covers cloud sync across your devices plus the cloud MCP endpoint. You pay your model provider directly for API usage. The local MCP server (renota-mcp) is free and open source." },
       { q: "Can I connect Renota to Claude Code or Cursor?", a: "Yes, two ways. With Pro, create an API key on the account page and point your agent at the cloud MCP endpoint (https://cloud.werenota.com/mcp). Or run the free, open-source renota-mcp server locally — no account needed. Either way access is read-only: an agent can find and cite your entries, never change or delete them." },
+      { id: "data-flow", q: "What does Renota send to cloud.werenota.com, and when?", a: "Nothing unless you turn cloud sync on yourself. cloud.werenota.com is Renota's own cloud service, operated by the same team as this site; it handles optional cloud sync, the Pro cloud MCP endpoint and account/billing. Cloud sync is off by default: nothing is sent until you sign in from Settings → Cloud sync (email code or browser pairing). After that, the plugin uploads your knowledge entries — clips, highlights, generated insights, Zotero annotations and notes, with their source metadata (title, URL, location in the book) — on startup and every 10 minutes, and checks your plan/usage (GET /v1/sync/ping, GET /v1/billing/status) when the settings panel asks for status. It never uploads book files, your local book index, your model API key or your AI conversations: model requests go straight from your device to the provider you configured. See the privacy policy for the full picture." },
+      { id: "cloud-sync-off", q: "Is cloud.werenota.com really Renota's, and how do I turn cloud sync off?", a: "Yes — cloud.werenota.com is Renota's own first-party cloud domain (www.werenota.com is the website, account and update host). To stop syncing, untick Enable cloud sync in Settings → Cloud sync; to fully stop and clear credentials, sign out, which revokes the device token on the server (DELETE /v1/devices/:id). You can delete stored cloud data from your account page. While you remain signed in, opening the settings panel can still make one status check (GET /v1/sync/ping and GET /v1/billing/status, cached for 20 seconds); nothing runs in the background after you opt out." },
     ],
   },
 

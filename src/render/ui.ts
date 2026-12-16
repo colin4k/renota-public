@@ -56,10 +56,10 @@ export function checklist(items: string[], className = ""): string {
   return `<ul class="checklist${className ? ` ${className}` : ""}">\n      ${list}\n    </ul>`;
 }
 
-export function faqList(items: Array<{ q: string; a: string }>): string {
+export function faqList(items: Array<{ q: string; a: string; id?: string }>): string {
   const rows = items
     .map(
-      (item) => `<details class="faq-item">
+      (item) => `<details class="faq-item"${item.id ? ` id="${escapeHtml(item.id)}"` : ""}>
         <summary>${escapeHtml(item.q)}</summary>
         <div class="faq-answer"><p>${escapeHtml(item.a)}</p></div>
       </details>`,
