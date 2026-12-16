@@ -327,6 +327,30 @@ export const posts: readonly BlogPost[] = [
       },
     },
   },
+  {
+    slug: "pkm-atomic-notes-weekly-review",
+    date: "2026-12-16",
+    locales: {
+      en: {
+        body: "pkm-atomic-notes-weekly-review.en.md",
+        title: "Personal Knowledge Management: Atomic Notes, Maps of Content and a 15-Minute Weekly Review",
+        description:
+          "Book notes on Personal Knowledge Management: atomic notes, links and maps of content, a 15-minute weekly review, and where AI fits.",
+        lede: "We take in more information than any generation before us and still feel no smarter than a year ago. The problem is not memory — it is the system outside your head.",
+        tags: ["Knowledge management", "Book notes", "Atomic notes", "AI reading"],
+        images: [],
+      },
+      "zh-CN": {
+        body: "pkm-atomic-notes-weekly-review.zh-CN.md",
+        title: "《个人知识管理》读书笔记：原子笔记、内容地图，与每周 15 分钟回顾",
+        description:
+          "《个人知识管理》全书要点：原子笔记、双向链接与内容地图、每周 15 分钟回顾，以及人与 AI 的分工如何落到睿记。",
+        lede: "我们每天接触的信息比任何一代人都多，却并没有感觉自己比一年前更聪明。问题不在记性，而在大脑之外缺一套辅助系统。",
+        tags: ["知识管理", "读书笔记", "原子笔记", "AI 阅读"],
+        images: [],
+      },
+    },
+  },
 ];
 
 /** 已发布文章，按日期倒序。draft 不进列表也不进 sitemap。 */
