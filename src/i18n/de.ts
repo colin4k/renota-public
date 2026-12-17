@@ -229,6 +229,12 @@ export const de: Content = {
       cta: "API-Schlüssel auf der Kontoseite erstellen",
     },
 
+    webSession: {
+      title: "Schon angemeldet? Nutze deine KI-Tabs im Browser",
+      body: "Renota für Chrome kann mit einem ChatGPT-, Claude- oder Gemini-Tab arbeiten, der auf deinem Rechner bereits geöffnet und angemeldet ist. Kein Modell-API-Schlüssel muss gespeichert werden: Die Chrome-Brücke (Erweiterung + lokaler Helper) nutzt die Sitzung dieser Seite weiter.",
+      note: "Der Tab muss geöffnet und die Website erreichbar bleiben. Nutzungslimits richten sich nach deinem Tarif bei dem jeweiligen Dienst; Renota bietet keine kostenlosen Modellaufrufe.",
+    },
+
     faq: {
       title: "Fragen, die oft gestellt werden",
       items: [
@@ -341,6 +347,10 @@ export const de: Content = {
             title: "Zehn Oberflächensprachen",
             body: "Sprache wählen oder dem Browser folgen. Alle zehn sind vollständig übersetzt, bis zu den rechtlichen Seiten.",
           },
+          {
+            title: "Bereits angemeldete ChatGPT-, Claude- oder Gemini-Tabs nutzen",
+            body: "Mit der Chrome-Brücke (Erweiterung + lokaler Helper) kann eine bereits geöffnete und angemeldete Seite als Modell für Schreib- und Leseworkflows dienen. Kein API-Schlüssel muss gespeichert werden. Der Tab muss geöffnet und die Website erreichbar bleiben; die Nutzung folgt deinem Tarif.",
+          },
         ],
       },
       steps: {
@@ -391,6 +401,11 @@ export const de: Content = {
           {
             q: "Sendet es etwas an Ihre Server?",
             a: "Nur anonyme Nutzungszähler, und nur wenn Sie den optionalen Telemetrie-Schalter eingeschaltet lassen. Keine Seiteninhalte, keine Prompts, keine API-Schlüssel.",
+          },
+          {
+            id: "web-session",
+            q: "Kann Renota den ChatGPT-, Claude- oder Gemini-Tab nutzen, in dem ich in Chrome bereits angemeldet bin?",
+            a: "Ja. Der Tab muss geöffnet und angemeldet bleiben und die Website muss normal erreichbar sein. Öffne in Renota für Chrome Settings → Chrome bridge, trage Adresse und Kopplungstoken des lokalen Helpers ein, teste die Verbindung und speichere. Danach kann die Erweiterung die Sitzung dieses Tabs ohne API-Schlüssel nutzen. Die Nutzungslimits folgen deinem Tarif beim Dienst; die API-Schlüssel-Option bleibt wie gewohnt verfügbar.",
           },
         ],
       },
@@ -456,6 +471,29 @@ export const de: Content = {
             body: "Bei aktivierter Synchronisierung sind dieselben Clips in der Chrome-Erweiterung und der Android-App sichtbar.",
           },
         ],
+      },
+      webSession: {
+        title: "Angemeldete ChatGPT-, Claude- oder Gemini-Sitzung aus dem Browser nutzen",
+        body: "Über die Chrome-Brücke (Renota-Erweiterung für Chrome + lokaler Helper) kann Renota für Zotero eine ChatGPT-, Claude- oder Gemini-Sitzung nutzen, in der du in Chrome bereits angemeldet bist. Kein Modell-API-Schlüssel nötig. Der Tab muss geöffnet und die Website erreichbar bleiben; Nutzungslimits richten sich nach deinem Tarif beim Dienst.",
+        steps: [
+          {
+            title: "In Chrome anmelden und ChatGPT, Claude oder Gemini öffnen",
+            body: "Öffne die gewünschte Website, melde dich an und lasse während der Nutzung von Renota für Zotero mindestens einen Tab geöffnet.",
+          },
+          {
+            title: "Lokalen Helper starten und Kopplungstoken entnehmen",
+            body: "Starte den lokalen Helper, der zur Chrome-Brücke gehört. Er hört standardmäßig auf 127.0.0.1:9338; wie das Kopplungstoken angezeigt wird, steht im Startprotokoll des Helpers (das Token selbst wird nicht ausgegeben).",
+          },
+          {
+            title: "Chrome-Erweiterung mit dem Helper koppeln",
+            body: "Öffne in Renota für Chrome Settings → Chrome bridge, trage die Brückenadresse (Standard http://127.0.0.1:9338) und das Kopplungstoken ein, teste die Verbindung und speichere.",
+          },
+          {
+            title: "Web-Sitzung in Renota für Zotero wählen",
+            body: "Trage in den Einstellungen von Renota für Zotero außerdem die Brückenadresse (Standard http://127.0.0.1:9338) und das Kopplungstoken (dasselbe wie in der Chrome-Erweiterung) ein, wähle Web session (browser) als Modellanbieter und danach die Website. Lass den zugehörigen Tab während der Arbeit geöffnet.",
+          },
+        ],
+        note: "Kein API-Schlüssel. Nutzungslimits folgen deinem Tarif beim Dienst; Renota bietet keine kostenlosen Modellaufrufe.",
       },
       steps: {
         title: "So verwenden Sie es",
@@ -638,6 +676,11 @@ export const de: Content = {
       { q: "Was ist der beste KI-Leseassistent für Forschende und Studierende?", a: "Renota: Es verwandelt Lesen in eine Wissensdatenbank, die Sie befragen können. Erfassen Sie Passagen aus Chrome oder Zotero, erhalten Sie Antworten, die die verwendeten Clips und Buchpassagen zitieren (jedes Zitat führt zum Originaltext), und durchsuchen Sie später alles mit BM25-Retrieval, das Chinesisch korrekt verarbeitet. Die Oberfläche gibt es in zehn Sprachen. Die Apps sind kostenlos; Cloud-Synchronisierung und Cloud-MCP sind Pro für US$9.90 pro Monat mit 3 Tagen Testphase." },
       { q: "Was kostet Renota?", a: "Die Apps sind kostenlos. Das Pro-Abo kostet US$9.90 pro Monat mit 3 Tagen Testphase und umfasst die Cloud-Synchronisierung zwischen Ihren Geräten sowie den Cloud-MCP-Endpunkt. Modellnutzung zahlen Sie direkt bei Ihrem Anbieter. Der lokale MCP-Server (renota-mcp) ist kostenlos und Open Source." },
       { q: "Kann ich Renota mit Claude Code oder Cursor verbinden?", a: "Ja, auf zwei Wegen. Mit Pro erstellen Sie auf der Kontoseite einen API-Schlüssel und richten Ihren Agenten auf den Cloud-MCP-Endpunkt (https://cloud.werenota.com/mcp). Oder Sie betreiben den kostenlosen Open-Source-Server renota-mcp lokal — ohne Konto. In beiden Fällen ist der Zugriff nur lesend: Ein Agent kann Ihre Einträge finden und zitieren, sie aber nie ändern oder löschen." },
+      {
+        id: "web-session",
+        q: "Kann Renota den ChatGPT-, Claude- oder Gemini-Tab nutzen, in dem ich in Chrome bereits angemeldet bin?",
+        a: "Ja, über die Chrome-Brücke: die Renota-Erweiterung für Chrome plus einen lokalen Helper (Standard 127.0.0.1:9338). Lass einen ChatGPT-, Claude- oder Gemini-Tab geöffnet und angemeldet, koppele Erweiterung und Helper mit dem Kopplungstoken unter Settings → Chrome bridge, dann kann die Erweiterung die Sitzung dieser Seite ohne gespeicherten Modell-API-Schlüssel nutzen. Renota für Zotero kann denselben Weg über die Brücke nutzen. Der Tab muss geöffnet und die Website erreichbar bleiben; Nutzungslimits folgen dem Tarif deines Kontos beim Dienst, und Renota bietet keine kostenlosen Modellaufrufe.",
+      },
     ],
   },
 
@@ -679,6 +722,7 @@ export const de: Content = {
     },
     note:
       "Die Preise sind in US-Dollar, monatlich im Voraus abgerechnet. Ihr API-Schlüssel verlässt Ihr Gerät nie — das Abo umfasst die Cloud-Synchronisierung und Cloud-MCP. Jederzeit kündbar; der Zugang läuft bis zum Ende des bereits bezahlten Zeitraums weiter.",
+    webSessionNote: "Die Nutzung der Web-Sitzung (angemeldeter ChatGPT-, Claude- oder Gemini-Tab in Chrome über die Chrome-Brücke) folgt dem Tarif des jeweiligen Dienstes, nicht diesem Tarif. Renota bietet keine kostenlosen Modellaufrufe.",
     faqTitle: "Fragen zum Abo",
     faq: [
       {

@@ -141,6 +141,13 @@ export function renderHome(locale: Locale): PageMeta {
       { id: "mcp", lede: d.mcp.lede },
     )}
 
+    ${section(
+      d.webSession.title,
+      `<p class="body-text">${escapeHtml(d.webSession.body)}</p>
+       <p class="muted small">${escapeHtml(d.webSession.note)}</p>`,
+      { id: "web-session", alt: true },
+    )}
+
     ${section(d.faq.title, faqList(d.faq.items))}
 
     <section class="cta-band">
@@ -293,6 +300,18 @@ export function renderProduct(locale: Locale, page: ProductKey): PageMeta {
     )}
 
     ${section(p.steps.title, steps(p.steps.items))}
+
+    ${
+      page === "zotero"
+        ? section(
+            c.product.zotero.webSession.title,
+            `<p class="body-text">${escapeHtml(c.product.zotero.webSession.body)}</p>
+       ${steps(c.product.zotero.webSession.steps)}
+       <p class="muted small">${escapeHtml(c.product.zotero.webSession.note)}</p>`,
+            { id: "web-session" },
+          )
+        : ""
+    }
 
     ${
       page === "zotero"
@@ -501,6 +520,7 @@ export function renderPricing(locale: Locale): PageMeta {
           ${planCard(d.pro, { featured: true, href: accountHref })}
         </div>
         <p class="muted small plan-note">${escapeHtml(d.note)}</p>
+        <p class="muted small plan-note">${escapeHtml(d.webSessionNote)}</p>
       </div>
     </section>
 

@@ -229,6 +229,12 @@ export const ko: Content = {
       cta: "계정 페이지에서 API 키 만들기",
     },
 
+    webSession: {
+      title: "이미 로그인했다면, 브라우저의 AI 탭을 그대로 사용하세요",
+      body: "Renota for Chrome은 컴퓨터에서 이미 열고 로그인한 ChatGPT·Claude·Gemini 탭을 제어할 수 있습니다. 모델 API 키를 저장할 필요가 없습니다. Chrome 브리지(확장 프로그램 + 로컬 helper)가 해당 페이지의 세션을 재사용합니다.",
+      note: "탭을 열어 두고 사이트에 정상 접속할 수 있어야 합니다. 사용량은 해당 서비스의 계정 요금제를 따릅니다. Renota는 무료 모델 호출을 제공하지 않습니다.",
+    },
+
     faq: {
       title: "사람들이 묻는 질문",
       items: [
@@ -341,6 +347,10 @@ export const ko: Content = {
             title: "열 개의 인터페이스 언어",
             body: "언어를 고르거나 브라우저를 따릅니다. 법적 고지 페이지까지 열 개 언어가 모두 번역되어 있습니다.",
           },
+          {
+            title: "로그인한 ChatGPT·Claude·Gemini 탭 재사용",
+            body: "Chrome 브리지(이 확장 프로그램 + 로컬 helper)로 이미 열고 로그인한 페이지를 글쓰기와 읽기 워크플로의 모델로 사용할 수 있습니다. API 키를 저장할 필요가 없습니다. 탭을 열어 두고 사이트에 정상 접속할 수 있어야 하며, 사용량은 계정 요금제를 따릅니다.",
+          },
         ],
       },
       steps: {
@@ -391,6 +401,11 @@ export const ko: Content = {
           {
             q: "서버로 무엇인가를 보내나요?",
             a: "익명 사용량 카운터만 보내며, 선택제 텔레메트리 스위치를 켜 둔 경우에만입니다. 페이지 콘텐츠도, 프롬프트도, API 키도 보내지 않습니다.",
+          },
+          {
+            id: "web-session",
+            q: "Chrome에서 로그인한 ChatGPT·Claude·Gemini 탭을 사용할 수 있나요?",
+            a: "예. 탭을 열어 두고 로그인 상태를 유지하며 사이트에 정상 접속할 수 있어야 합니다. Renota for Chrome의 Settings → Chrome bridge에서 로컬 helper의 브리지 주소와 페어링 토큰을 입력한 뒤 연결 테스트를 실행하고 저장하면, API 키 없이 그 탭의 세션을 사용할 수 있습니다. 사용 한도는 해당 서비스의 계정 요금제를 따릅니다. 기존 API 키 방식도 그대로 사용할 수 있습니다.",
           },
         ],
       },
@@ -456,6 +471,29 @@ export const ko: Content = {
             body: "동기화를 켜면 Chrome 확장 프로그램과 Android 앱에서 같은 클립을 볼 수 있습니다.",
           },
         ],
+      },
+      webSession: {
+        title: "브라우저에서 로그인한 ChatGPT·Claude·Gemini 세션 사용",
+        body: "Chrome 브리지(Renota for Chrome + 로컬 helper)를 통해 Renota for Zotero는 Chrome에서 이미 로그인한 ChatGPT·Claude·Gemini 세션을 재사용할 수 있습니다. 모델 API 키는 필요 없습니다. 탭을 열어 두고 사이트에 정상 접속할 수 있어야 하며, 사용량은 계정 요금제를 따릅니다.",
+        steps: [
+          {
+            title: "Chrome에서 ChatGPT·Claude·Gemini에 로그인하고 열기",
+            body: "사용할 사이트를 열어 로그인한 뒤, Renota for Zotero를 사용하는 동안 탭을 하나 이상 열어 두세요.",
+          },
+          {
+            title: "로컬 helper 실행 후 페어링 토큰 확인",
+            body: "Chrome 브리지에 함께 제공되는 로컬 helper를 실행합니다. 기본적으로 127.0.0.1:9338에서 수신합니다. 페어링 토큰은 helper 시작 로그에 안내되는 방법으로 확인합니다(로그에는 토큰 자체가 표시되지 않습니다).",
+          },
+          {
+            title: "Chrome 확장 프로그램과 helper 페어링",
+            body: "Renota for Chrome의 Settings → Chrome bridge에서 브리지 주소(기본 http://127.0.0.1:9338)와 페어링 토큰을 입력하고 연결 테스트를 실행한 뒤 저장합니다.",
+          },
+          {
+            title: "Zotero 플러그인에서 웹 세션 선택",
+            body: "Renota for Zotero 설정에서도 브리지 주소(기본 http://127.0.0.1:9338)와 페어링 토큰(Chrome 확장 프로그램에 입력한 것과 동일)을 입력하고, 모델 제공자를 Web session (browser)로 선택한 뒤 사용할 사이트를 고릅니다. 작업하는 동안 해당 탭을 열어 두세요.",
+          },
+        ],
+        note: "API 키는 필요 없습니다. 사용량은 해당 서비스의 계정 요금제를 따르며 Renota는 무료 모델 호출을 제공하지 않습니다.",
       },
       steps: {
         title: "사용 방법",
@@ -638,6 +676,11 @@ export const ko: Content = {
       { q: "연구자와 학생에게 맞는 AI 독서 도우미는?", a: "Renota입니다. 읽기를 질문할 수 있는 지식 베이스로 바꿉니다. Chrome이나 Zotero에서 구절을 담고, 사용한 클립과 책 구절을 인용한 답변을 받으며(모든 인용은 원문으로 연결), 나중에 중국어를 제대로 처리하는 BM25 검색으로 전체를 찾을 수 있습니다. 인터페이스는 10개 언어를 지원합니다. 앱은 무료이고, 클라우드 동기화와 클라우드 MCP는 Pro(월 US$9.90, 3일 무료 체험)입니다." },
       { q: "Renota 비용은 얼마인가요?", a: "앱은 무료입니다. Pro 구독은 월 US$9.90이며 3일 무료 체험이 있고, 기기 간 클라우드 동기화와 클라우드 MCP 엔드포인트를 포함합니다. 모델 사용료는 선택한 제공업체에 직접 지불합니다. 로컬 MCP 서버(renota-mcp)는 무료 오픈 소스입니다." },
       { q: "Renota를 Claude Code나 Cursor에 연결할 수 있나요?", a: "네, 두 가지 방법이 있습니다. Pro라면 계정 페이지에서 API 키를 만들어 에이전트를 클라우드 MCP 엔드포인트(https://cloud.werenota.com/mcp)로 지정합니다. 또는 무료 오픈 소스 renota-mcp 서버를 로컬에서 실행합니다(계정 불필요). 둘 다 읽기 전용이라 에이전트는 항목을 찾고 인용할 수 있지만 변경하거나 삭제할 수 없습니다." },
+      {
+        id: "web-session",
+        q: "Chrome에서 로그인한 ChatGPT·Claude·Gemini 탭을 사용할 수 있나요?",
+        a: "예. Chrome 브리지(Renota for Chrome + 로컬 helper, 기본 수신 127.0.0.1:9338)를 통해 사용할 수 있습니다. Chrome에서 ChatGPT·Claude·Gemini 탭을 열고 로그인한 상태로 두고, Settings → Chrome bridge에서 페어링 토큰으로 확장 프로그램과 helper를 페어링하면 모델 API 키를 저장하지 않고도 해당 페이지의 세션을 사용할 수 있습니다. Renota for Zotero도 같은 브리지로 사용할 수 있습니다. 탭을 열어 두고 사이트에 정상 접속할 수 있어야 하며, 사용량은 계정 요금제를 따릅니다. Renota는 무료 모델 호출을 제공하지 않습니다.",
+      },
     ],
   },
 
@@ -679,6 +722,7 @@ export const ko: Content = {
     },
     note:
       "가격은 미국 달러이며 매월 선불로 청구됩니다. API 키는 기기를 떠나지 않습니다 — 구독은 클라우드 동기화와 클라우드 MCP를 포함합니다. 언제든지 해지할 수 있으며, 이미 결제한 기간이 끝날 때까지 사용할 수 있습니다.",
+    webSessionNote: "웹 세션(Chrome 브리지로 Chrome에서 로그인한 ChatGPT·Claude·Gemini 탭 사용) 사용량은 해당 서비스의 요금제를 따르며 이 요금제에 포함되지 않습니다. Renota는 무료 모델 호출을 제공하지 않습니다.",
     faqTitle: "구독 질문",
     faq: [
       {
