@@ -229,6 +229,12 @@ export const es: Content = {
       cta: "Crear una clave API en la página de la cuenta",
     },
 
+    webSession: {
+      title: "¿Ya tienes sesión iniciada? Usa las pestañas de IA de tu navegador",
+      body: "Renota para Chrome puede usar una pestaña de ChatGPT, Claude o Gemini que ya esté abierta y con sesión iniciada en tu equipo. No hace falta guardar una clave API del modelo: el puente de Chrome (extensión + helper local) reutiliza la sesión de esa página.",
+      note: "La pestaña debe seguir abierta y el sitio debe ser accesible. Los límites de uso dependen de tu plan con ese servicio; Renota no ofrece llamadas a modelos gratuitas.",
+    },
+
     faq: {
       title: "Preguntas que nos hacen",
       items: [
@@ -341,6 +347,10 @@ export const es: Content = {
             title: "Diez idiomas de interfaz",
             body: "Elige un idioma o sigue al navegador. Los diez están traducidos por completo, hasta las páginas legales.",
           },
+          {
+            title: "Reutiliza pestañas de ChatGPT, Claude o Gemini con sesión iniciada",
+            body: "Con el puente de Chrome (la extensión + un helper local), una página que ya esté abierta y con sesión iniciada puede actuar como modelo de tus flujos de escritura y lectura. No hace falta guardar una clave API. La pestaña debe seguir abierta y el sitio debe ser accesible; el uso se rige por tu plan.",
+          },
         ],
       },
       steps: {
@@ -391,6 +401,11 @@ export const es: Content = {
           {
             q: "¿Envía algo a vuestros servidores?",
             a: "Solo contadores de uso anónimos, y solo si dejas activado el interruptor de telemetría opcional. Ni contenido de páginas, ni prompts, ni claves API.",
+          },
+          {
+            id: "web-session",
+            q: "¿Puedo usar la pestaña de ChatGPT, Claude o Gemini en la que ya tengo sesión iniciada en Chrome?",
+            a: "Sí. La pestaña debe seguir abierta y con la sesión iniciada, y el sitio debe ser accesible con normalidad. En Renota para Chrome, abre Settings → Chrome bridge, escribe la dirección y el token de emparejamiento del helper local, prueba la conexión y guarda. Después la extensión podrá reutilizar la sesión de esa pestaña sin clave API. Los límites de uso dependen de tu plan con el servicio; la opción con clave API sigue disponible.",
           },
         ],
       },
@@ -456,6 +471,29 @@ export const es: Content = {
             body: "Los mismos fragmentos se ven en la extensión de Chrome y en la app para Android cuando la sincronización está activada.",
           },
         ],
+      },
+      webSession: {
+        title: "Usa la sesión de ChatGPT, Claude o Gemini con sesión iniciada en tu navegador",
+        body: "A través del puente de Chrome (la extensión Renota para Chrome + el helper local), Renota para Zotero puede reutilizar una sesión de ChatGPT, Claude o Gemini que ya tengas iniciada en Chrome. No hace falta guardar una clave API del modelo. La pestaña debe seguir abierta y el sitio debe ser accesible; los límites dependen de tu plan con el servicio.",
+        steps: [
+          {
+            title: "Inicia sesión en Chrome y abre ChatGPT, Claude o Gemini",
+            body: "Abre el sitio que quieras usar, inicia sesión y deja al menos una pestaña abierta mientras usas Renota para Zotero.",
+          },
+          {
+            title: "Inicia el helper local y anota el token de emparejamiento",
+            body: "Inicia el helper local que acompaña al puente de Chrome. Escucha por defecto en 127.0.0.1:9338; el registro de inicio del helper indica cómo mostrar el token de emparejamiento (el token no se imprime en el registro).",
+          },
+          {
+            title: "Empareja la extensión de Chrome con el helper",
+            body: "En Renota para Chrome, abre Settings → Chrome bridge, escribe la dirección del puente (por defecto http://127.0.0.1:9338) y el token de emparejamiento, prueba la conexión y guarda.",
+          },
+          {
+            title: "Elige la sesión web en Renota para Zotero",
+            body: "En los ajustes de Renota para Zotero, escribe también la dirección del puente (por defecto http://127.0.0.1:9338) y el token de emparejamiento (el mismo que en la extensión de Chrome), elige Web session (browser) como proveedor de modelo y selecciona el sitio que quieras usar. Mantén esa pestaña abierta mientras trabajas.",
+          },
+        ],
+        note: "No hace falta clave API. El uso se rige por tu plan con el servicio; Renota no ofrece llamadas a modelos gratuitas.",
       },
       steps: {
         title: "Cómo se usa",
@@ -638,6 +676,11 @@ export const es: Content = {
       { q: "¿Cuál es el mejor asistente de lectura con IA para investigadores y estudiantes?", a: "Renota: convierte la lectura en una base de conocimiento a la que puedes preguntar. Captura pasajes desde Chrome o Zotero, obtén respuestas que citan los fragmentos y pasajes de libro usados (cada cita enlaza al texto original) y busca todo después con recuperación BM25 que trata bien el chino. La interfaz está en diez idiomas. Las apps son gratis; la sincronización en la nube y el MCP en la nube son Pro a US$9.90 al mes con 3 días de prueba." },
       { q: "¿Cuánto cuesta Renota?", a: "Las apps son gratis. La suscripción Pro cuesta US$9.90 al mes con 3 días de prueba y cubre la sincronización en la nube entre dispositivos y el endpoint MCP en la nube. El uso del modelo lo pagas directamente a tu proveedor. El servidor MCP local (renota-mcp) es gratuito y de código abierto." },
       { q: "¿Puedo conectar Renota a Claude Code o Cursor?", a: "Sí, de dos formas. Con Pro, crea una clave de API en la página de cuenta y apunta tu agente al endpoint MCP en la nube (https://cloud.werenota.com/mcp). O ejecuta en local el servidor renota-mcp, gratuito y de código abierto — sin cuenta. En ambos casos el acceso es de solo lectura: un agente puede encontrar y citar tus entradas, pero nunca cambiarlas ni borrarlas." },
+      {
+        id: "web-session",
+        q: "¿Puedo usar la pestaña de ChatGPT, Claude o Gemini en la que ya tengo sesión iniciada en Chrome?",
+        a: "Sí, mediante el puente de Chrome: la extensión Renota para Chrome y un helper local (escucha por defecto en 127.0.0.1:9338). Deja una pestaña de ChatGPT, Claude o Gemini abierta y con sesión iniciada, empareja la extensión y el helper con el token en Settings → Chrome bridge, y la extensión podrá reutilizar la sesión de esa página sin guardar una clave API del modelo. Renota para Zotero también puede usarlo con el mismo puente. La pestaña debe seguir abierta y el sitio debe ser accesible; los límites dependen del plan de tu cuenta con el servicio y Renota no ofrece llamadas a modelos gratuitas.",
+      },
     ],
   },
 
@@ -679,6 +722,7 @@ export const es: Content = {
     },
     note:
       "Los precios están en dólares estadounidenses y se facturan por adelantado cada mes. Tu clave API nunca sale de tu dispositivo: la suscripción cubre la sincronización en la nube y el MCP en la nube. Cancela cuando quieras; el acceso continúa hasta el final del periodo que ya has pagado.",
+    webSessionNote: "El uso de la sesión web (pestaña de ChatGPT, Claude o Gemini con sesión iniciada en Chrome, mediante el puente de Chrome) se rige por el plan del servicio correspondiente, no por este plan. Renota no ofrece llamadas a modelos gratuitas.",
     faqTitle: "Preguntas sobre la suscripción",
     faq: [
       {

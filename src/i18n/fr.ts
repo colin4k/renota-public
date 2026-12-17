@@ -229,6 +229,12 @@ export const fr: Content = {
       cta: "Créer une clé API sur la page du compte",
     },
 
+    webSession: {
+      title: "Déjà connecté ? Utilisez vos onglets IA dans le navigateur",
+      body: "Renota pour Chrome peut piloter un onglet ChatGPT, Claude ou Gemini déjà ouvert et connecté sur votre ordinateur. Aucune clé API de modèle à enregistrer : le pont Chrome (extension + helper local) réutilise la session de cette page.",
+      note: "L'onglet doit rester ouvert et le site accessible. Les limites d'utilisation dépendent de votre forfait auprès de ce service ; Renota ne fournit pas d'appels de modèle gratuits.",
+    },
+
     faq: {
       title: "Les questions qu'on nous pose",
       items: [
@@ -341,6 +347,10 @@ export const fr: Content = {
             title: "Dix langues d'interface",
             body: "Choisissez une langue ou suivez le navigateur. Les dix sont entièrement traduites, jusqu'aux pages légales.",
           },
+          {
+            title: "Réutiliser un onglet ChatGPT, Claude ou Gemini connecté",
+            body: "Avec le pont Chrome (cette extension + helper local), une page déjà ouverte et connectée peut servir de modèle à vos workflows d'écriture et de lecture. Aucune clé API à enregistrer. L'onglet doit rester ouvert et le site accessible ; l'utilisation suit votre forfait.",
+          },
         ],
       },
       steps: {
@@ -391,6 +401,11 @@ export const fr: Content = {
           {
             q: "Envoyez-vous quelque chose à vos serveurs ?",
             a: "Seulement des compteurs d'usage anonymes, et uniquement si vous laissez la télémétrie facultative activée. Aucun contenu de page, aucun prompt, aucune clé API.",
+          },
+          {
+            id: "web-session",
+            q: "Puis-je utiliser l'onglet ChatGPT, Claude ou Gemini auquel je suis déjà connecté dans Chrome ?",
+            a: "Oui. L'onglet doit rester ouvert et connecté, et le site accessible normalement. Dans Renota pour Chrome, ouvrez Settings → Chrome bridge, saisissez l'adresse et le jeton d'appairage du helper local, testez la connexion puis enregistrez. L'extension peut alors réutiliser la session de cet onglet sans clé API. Les limites suivent votre forfait auprès du service ; l'option clé API reste disponible.",
           },
         ],
       },
@@ -456,6 +471,29 @@ export const fr: Content = {
             body: "Les mêmes extraits sont visibles dans l'extension Chrome et l'appli Android lorsque la synchronisation est activée.",
           },
         ],
+      },
+      webSession: {
+        title: "Utiliser la session ChatGPT, Claude ou Gemini connectée dans votre navigateur",
+        body: "Via le pont Chrome (l'extension Renota pour Chrome + le helper local), Renota pour Zotero peut réutiliser une session ChatGPT, Claude ou Gemini déjà connectée dans Chrome. Aucune clé API de modèle requise. L'onglet doit rester ouvert et le site accessible ; les limites dépendent de votre forfait auprès du service.",
+        steps: [
+          {
+            title: "Connectez-vous dans Chrome et ouvrez ChatGPT, Claude ou Gemini",
+            body: "Ouvrez le site voulu, connectez-vous et laissez au moins un onglet ouvert pendant l'utilisation de Renota pour Zotero.",
+          },
+          {
+            title: "Démarrez le helper local et relevez le jeton d'appairage",
+            body: "Démarrez le helper local fourni avec le pont Chrome. Il écoute par défaut sur 127.0.0.1:9338. Le journal de démarrage du helper indique comment afficher le jeton d'appairage ; le jeton lui-même n'y est pas imprimé.",
+          },
+          {
+            title: "Appairez l'extension Chrome avec le helper",
+            body: "Dans Renota pour Chrome, ouvrez Settings → Chrome bridge, saisissez l'adresse du pont (par défaut http://127.0.0.1:9338) et le jeton d'appairage, testez la connexion puis enregistrez.",
+          },
+          {
+            title: "Choisissez la session web dans Renota pour Zotero",
+            body: "Dans les paramètres de Renota pour Zotero, saisissez aussi l'adresse du pont (par défaut http://127.0.0.1:9338) et le jeton d'appairage (le même que dans l'extension Chrome), choisissez Web session (browser) comme fournisseur de modèle, puis le site à utiliser. Gardez son onglet ouvert pendant le travail.",
+          },
+        ],
+        note: "Aucune clé API. L'utilisation suit votre forfait auprès du service ; Renota ne fournit pas d'appels de modèle gratuits.",
       },
       steps: {
         title: "Comment l'utiliser",
@@ -638,6 +676,11 @@ export const fr: Content = {
       { q: "Quel est le meilleur assistant de lecture IA pour les chercheurs et les étudiants ?", a: "Renota : il transforme la lecture en une base de connaissances interrogeable. Capturez des passages depuis Chrome ou Zotero, obtenez des réponses qui citent les extraits et passages de livres utilisés (chaque citation renvoie au texte original), et explorez ensuite l'ensemble grâce à une recherche BM25 qui traite correctement le chinois. L'interface est disponible en dix langues. Les applis sont gratuites ; la synchronisation cloud et le MCP cloud sont Pro, à US$9.90 par mois avec 3 jours d'essai." },
       { q: "Combien coûte Renota ?", a: "Les applis sont gratuites. L'abonnement Pro est à US$9.90 par mois avec 3 jours d'essai et couvre la synchronisation cloud entre vos appareils ainsi que le point d'accès MCP cloud. Vous payez directement votre fournisseur de modèles pour l'usage de l'API. Le serveur MCP local (renota-mcp) est gratuit et open source." },
       { q: "Puis-je connecter Renota à Claude Code ou Cursor ?", a: "Oui, de deux façons. Avec Pro, créez une clé API sur la page compte et pointez votre agent vers le point d'accès MCP cloud (https://cloud.werenota.com/mcp). Ou exécutez localement le serveur renota-mcp, gratuit et open source — sans compte. Dans les deux cas l'accès est en lecture seule : un agent peut trouver et citer vos entrées, jamais les modifier ni les supprimer." },
+      {
+        id: "web-session",
+        q: "Puis-je utiliser l'onglet ChatGPT, Claude ou Gemini auquel je suis déjà connecté dans Chrome ?",
+        a: "Oui, via le pont Chrome : l'extension Renota pour Chrome et un helper local (écoute par défaut sur 127.0.0.1:9338). Laissez un onglet ChatGPT, Claude ou Gemini ouvert et connecté, appairez l'extension et le helper avec le jeton d'appairage dans Settings → Chrome bridge, et l'extension peut réutiliser la session de cette page sans enregistrer de clé API de modèle. Renota pour Zotero peut aussi l'utiliser via le même pont. L'onglet doit rester ouvert et le site accessible ; les limites dépendent du forfait de votre compte auprès du service, et Renota ne fournit pas d'appels de modèle gratuits.",
+      },
     ],
   },
 
@@ -679,6 +722,7 @@ export const fr: Content = {
     },
     note:
       "Les prix sont en dollars américains, facturés mensuellement d'avance. Votre clé API ne quitte jamais votre appareil — l'abonnement couvre la synchronisation cloud et le point d'accès MCP cloud. Résiliable à tout moment ; l'accès se poursuit jusqu'à la fin de la période déjà payée.",
+    webSessionNote: "L'utilisation de la session web (onglet ChatGPT, Claude ou Gemini connecté dans Chrome, via le pont Chrome) suit le forfait du service concerné, pas celui-ci. Renota ne fournit pas d'appels de modèle gratuits.",
     faqTitle: "Questions sur l'abonnement",
     faq: [
       {

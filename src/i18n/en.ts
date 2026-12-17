@@ -228,6 +228,12 @@ export const en = {
       cta: "Create an API key on the account page",
     },
 
+    webSession: {
+      title: "Already signed in? Use your browser's AI tabs",
+      body: "Renota for Chrome can talk to a ChatGPT, Claude or Gemini tab that is already open and signed in on your computer. No model API key needed: the Chrome bridge (extension plus local helper) reuses that page's session.",
+      note: "The tab must stay open and the site reachable. Usage limits follow your plan with that service; Renota does not provide free model calls.",
+    },
+
     faq: {
       title: "Questions people ask",
       items: [
@@ -342,6 +348,10 @@ export const en = {
             title: "Ten interface languages",
             body: "Pick a language or follow the browser. All ten are fully translated, down to the legal pages.",
           },
+          {
+            title: "Reuse signed-in ChatGPT, Claude or Gemini tabs",
+            body: "With the Chrome bridge (extension plus local helper), a page already open and signed in can act as the model for your writing and reading workflows. No API key to store. The tab must stay open and the site reachable; usage follows your account's plan.",
+          },
         ],
       },
       steps: {
@@ -392,6 +402,11 @@ export const en = {
           {
             q: "Does it send anything to your servers?",
             a: "Only anonymous usage counters, and only if you leave the opt-in telemetry switch on. No page content, no prompts, no API keys.",
+          },
+          {
+            id: "web-session",
+            q: "Can Renota use the ChatGPT, Claude or Gemini tab I'm already signed in to?",
+            a: "Yes. Keep the tab open and signed in, and make sure the site loads normally. In Renota for Chrome, open Settings → Chrome bridge, enter the address and pairing token for the local helper, then test and save. After that, the extension can use that tab's session without an API key. Usage limits still follow your plan with the service; the API key option keeps working as before.",
           },
         ],
       },
@@ -457,6 +472,29 @@ export const en = {
             body: "The same clips are visible in the Chrome extension and the Android app when sync is enabled.",
           },
         ],
+      },
+      webSession: {
+        title: "Use your browser's signed-in ChatGPT, Claude or Gemini session",
+        body: "With the Chrome bridge (the Renota Chrome extension plus the local helper), Renota for Zotero can reuse a ChatGPT, Claude or Gemini session that is already signed in in your Chrome. No model API key needed. The tab must stay open and the site reachable; usage limits follow your account's plan with the service.",
+        steps: [
+          {
+            title: "Sign in to ChatGPT, Claude or Gemini in Chrome and leave the site open in a tab",
+            body: "Open the site you want to use in Chrome, sign in, and keep at least one tab open while Renota for Zotero runs.",
+          },
+          {
+            title: "Start the local helper and copy the pairing token",
+            body: "Start the local helper that comes with the Chrome bridge. It listens on 127.0.0.1:9338 by default. The helper's startup output tells you how to view the pairing token; the startup log does not print the token itself.",
+          },
+          {
+            title: "Pair the Chrome extension with the helper",
+            body: "In Renota for Chrome, go to Settings → Chrome bridge, enter the helper address (default http://127.0.0.1:9338) and the pairing token, then test the connection and save.",
+          },
+          {
+            title: "Choose the web session in Renota for Zotero",
+            body: "In the Renota for Zotero settings, also enter the bridge address (default http://127.0.0.1:9338) and the pairing token (the same one you entered in the Chrome extension), choose Web session (browser) as the model provider, pick the site you want to use, and keep its tab open while you work.",
+          },
+        ],
+        note: "No API key. Usage follows your plan with the service; Renota does not provide free model calls.",
       },
       steps: {
         title: "How to use it",
@@ -646,6 +684,11 @@ export const en = {
       { q: "Can I connect Renota to Claude Code or Cursor?", a: "Yes, two ways. With Pro, create an API key on the account page and point your agent at the cloud MCP endpoint (https://cloud.werenota.com/mcp). Or run the free, open-source renota-mcp server locally — no account needed. Either way access is read-only: an agent can find and cite your entries, never change or delete them." },
       { id: "data-flow", q: "What does Renota send to cloud.werenota.com, and when?", a: "Renota is local-first: your knowledge lives on your device by default, and cloud sync is an optional copy you turn on yourself. Nothing unless you turn cloud sync on yourself. cloud.werenota.com is Renota's own cloud service, operated by the same team as this site; it handles optional cloud sync, the Pro cloud MCP endpoint and account/billing. Cloud sync is off by default: nothing is sent until you sign in from Settings → Cloud sync (email code or browser pairing). After that, the plugin uploads your knowledge entries — clips, highlights, generated insights, Zotero annotations and notes, with their source metadata (title, URL, location in the book) — on startup and every 10 minutes, and checks your plan/usage (GET /v1/sync/ping, GET /v1/billing/status) when the settings panel asks for status. It never uploads book files, your local book index, your model API key or your AI conversations: model requests go straight from your device to the provider you configured. See the privacy policy for the full picture." },
       { id: "cloud-sync-off", q: "Is cloud.werenota.com really Renota's, and how do I turn cloud sync off?", a: "Yes — cloud.werenota.com is Renota's own first-party cloud domain (www.werenota.com is the website, account and update host). To stop syncing, untick Enable cloud sync in Settings → Cloud sync; to fully stop and clear credentials, sign out, which revokes the device token on the server (DELETE /v1/devices/:id). You can delete stored cloud data from your account page. While you remain signed in, opening the settings panel can still make one status check (GET /v1/sync/ping and GET /v1/billing/status, cached for 20 seconds); nothing runs in the background after you opt out." },
+      {
+        id: "web-session",
+        q: "Can Renota use the ChatGPT, Claude or Gemini tab I'm already signed in to?",
+        a: "Yes, through the Chrome bridge: the Renota Chrome extension plus a local helper that listens on 127.0.0.1:9338 by default. Keep a ChatGPT, Claude or Gemini tab open and signed in, pair the extension with the helper using the pairing token in Settings → Chrome bridge, and the extension can reuse that page's session without a model API key. Renota for Zotero can use this through the same bridge. The tab must stay open and the site reachable. Usage limits follow your plan with the service; Renota does not provide free model calls.",
+      },
     ],
   },
 
@@ -687,6 +730,7 @@ export const en = {
     },
     note:
       "Prices are in US dollars, billed monthly in advance. Your API key never leaves your device — the subscription covers cloud sync and the cloud MCP endpoint. Cancel anytime; access continues to the end of the period you already paid for.",
+    webSessionNote: "Web-session use (a signed-in ChatGPT, Claude or Gemini tab in Chrome, through the Chrome bridge) follows that service's plan, not this one. Renota does not provide free model calls.",
     faqTitle: "Subscription questions",
     faq: [
       {

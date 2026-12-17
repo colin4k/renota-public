@@ -227,6 +227,12 @@ export const zhTW: Content = {
       cta: "在帳號頁建立 API 金鑰",
     },
 
+    webSession: {
+      title: "已經登入？直接用瀏覽器裡的 AI 分頁",
+      body: "睿記 Chrome 擴充功能可以驅動你電腦上已開啟並登入的 ChatGPT、Claude 或 Gemini 分頁。無需儲存模型 API Key——透過 Chrome 橋接（擴充功能 + 本機 helper）重用該頁面的工作階段。",
+      note: "分頁需保持開啟、網站可正常存取；用量由你對應服務的帳號方案決定，睿記不提供免費模型呼叫。",
+    },
+
     faq: {
       title: "經常被問到",
       items: [
@@ -339,6 +345,10 @@ export const zhTW: Content = {
             title: "十種介面語言",
             body: "可以手動選擇，也可以跟隨瀏覽器。十種語言全部完整翻譯，連法律條款也不例外。",
           },
+          {
+            title: "重用已登入的 ChatGPT、Claude 或 Gemini 分頁",
+            body: "透過 Chrome 橋接（本擴充功能 + 本機 helper），已開啟並登入的頁面可作為寫作與閱讀工作流程的模型。無需儲存 API Key；分頁需保持開啟、網站可正常存取，用量遵循你的帳號方案。",
+          },
         ],
       },
       steps: {
@@ -389,6 +399,11 @@ export const zhTW: Content = {
           {
             q: "會往你們的伺服器送東西嗎？",
             a: "只有在保留那個選用的匿名統計開關時，才會送出使用次數。不含頁面內容、不含提示詞、不含 API Key。",
+          },
+          {
+            id: "web-session",
+            q: "可以使用我 Chrome 裡已登入的 ChatGPT、Claude 或 Gemini 分頁嗎？",
+            a: "可以。前提是分頁保持開啟且已登入，並確認對應網站可正常存取。在睿記 Chrome 擴充功能中開啟 Settings → Chrome bridge，填入本機 helper 的位址與配對令牌，測試連線並儲存後，擴充功能即可重用該分頁的工作階段，無需 API Key。用量仍由你在該服務的帳號方案決定；原有的 API Key 方式照常可用。",
           },
         ],
       },
@@ -454,6 +469,29 @@ export const zhTW: Content = {
             body: "開啟同步後，同一批條目在 Chrome 擴充功能和 Android 版裡都看得到。",
           },
         ],
+      },
+      webSession: {
+        title: "重用瀏覽器中已登入的 ChatGPT、Claude 或 Gemini 工作階段",
+        body: "透過 Chrome 橋接（睿記 Chrome 擴充功能 + 本機 helper），睿記 Zotero 外掛可重用你在 Chrome 中已登入的 ChatGPT、Claude 或 Gemini 工作階段，無需儲存模型 API Key。分頁需保持開啟、網站可正常存取；用量由你帳號對應的服務方案決定。",
+        steps: [
+          {
+            title: "在 Chrome 中登入並開啟 ChatGPT、Claude 或 Gemini",
+            body: "開啟要使用的網站，登入後至少保留一個分頁開啟，供睿記 Zotero 外掛在使用期間重用。",
+          },
+          {
+            title: "啟動本機 helper，記下配對令牌",
+            body: "啟動 Chrome 橋接配套的本機 helper。它預設監聽 127.0.0.1:9338；配對令牌儲存在本機，依 helper 啟動日誌提示的方式查看（啟動日誌不列印明文令牌）。",
+          },
+          {
+            title: "讓 Chrome 擴充功能與 helper 配對",
+            body: "在睿記 Chrome 擴充功能中開啟 Settings → Chrome bridge，填入橋接位址（預設 http://127.0.0.1:9338）與配對令牌，先測試連線，再儲存。",
+          },
+          {
+            title: "在 Zotero 外掛中選擇網頁工作階段",
+            body: "開啟睿記 Zotero 外掛的設定，同樣填入橋接位址（預設 http://127.0.0.1:9338）與配對令牌（與 Chrome 擴充功能中填寫的一致），將模型供應商選為 Web session (browser)，再選擇要使用的網站；工作時保持對應分頁開啟。",
+          },
+        ],
+        note: "無需 API Key；用量由對應服務的帳號方案決定，睿記不提供免費模型呼叫。",
       },
       steps: {
         title: "怎麼使用",
@@ -636,6 +674,11 @@ export const zhTW: Content = {
       { q: "給研究者與學生的 AI 閱讀助手，哪個好？", a: "Renota：它把閱讀變成一份可以提問的知識庫。從 Chrome 或 Zotero 擷取段落，得到標註了實際使用的片段與書中段落的答案（每條引用都能回到原文），之後再用能正確處理中文的 BM25 檢索查遍全部內容。介面支援十種語言。應用程式免費；雲端同步與雲端 MCP 屬 Pro 方案，每月 9.90 美元，含 3 天試用。" },
       { q: "Renota 多少錢？", a: "應用程式免費。Pro 訂閱每月 9.90 美元，含 3 天試用，涵蓋跨裝置的雲端同步與雲端 MCP 端點。模型的呼叫費用由你直接付給服務商。本機 MCP server（renota-mcp）免費且開源。" },
       { q: "Renota 能接到 Claude Code 或 Cursor 嗎？", a: "可以，兩條路。付費後，在帳號頁建立 API 金鑰，把 agent 指向雲端 MCP 端點（https://cloud.werenota.com/mcp）。或在本機執行免費開源的 renota-mcp server —— 不需要帳號。兩種方式都是唯讀的：agent 找得到並引用你的項目，但不能修改或刪除。" },
+      {
+        id: "web-session",
+        q: "可以使用我 Chrome 裡已登入的 ChatGPT、Claude 或 Gemini 分頁嗎？",
+        a: "可以，透過 Chrome 橋接實現：睿記 Chrome 擴充功能加本機 helper（預設監聽 127.0.0.1:9338）。保持 Chrome 中一個 ChatGPT、Claude 或 Gemini 分頁已開啟並登入，在 Settings → Chrome bridge 以配對令牌完成擴充功能與 helper 的配對後，擴充功能即可在不儲存模型 API Key 的情況下重用該頁面的工作階段；睿記 Zotero 外掛也能經由同一橋接使用。分頁需保持開啟、網站可正常存取；用量由你對應的服務帳號方案決定，睿記不提供免費模型呼叫。",
+      },
     ],
   },
 
@@ -677,6 +720,7 @@ export const zhTW: Content = {
     },
     note:
       "價格為美元，按月預付。API Key 從不離開你的裝置 —— 訂閱涵蓋雲端同步與雲端 MCP。隨時可以取消，取消後仍可使用到已付費週期的最後一刻。",
+    webSessionNote: "網頁工作階段（經 Chrome 橋接使用 Chrome 中已登入的 ChatGPT、Claude 或 Gemini 分頁）的用量遵循對應服務的方案，與本方案無關；睿記不提供免費模型呼叫。",
     faqTitle: "關於訂閱",
     faq: [
       {

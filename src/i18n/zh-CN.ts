@@ -225,6 +225,12 @@ export const zhCN: Content = {
       cta: "在账号页创建 API 密钥",
     },
 
+    webSession: {
+      title: "已经登录？直接用浏览器里的 AI 标签页",
+      body: "睿记 Chrome 扩展可以驱动你电脑上已打开并登录的 ChatGPT、Claude 或 Gemini 标签页。无需保存模型 API Key——通过 Chrome 桥接（扩展 + 本地 helper）复用这个页面的会话。",
+      note: "标签页需保持打开、站点可正常访问；用量由你对应服务的账号套餐决定，睿记不提供免费模型调用。",
+    },
+
     faq: {
       title: "经常被问到",
       items: [
@@ -337,6 +343,10 @@ export const zhCN: Content = {
             title: "十种界面语言",
             body: "可以手动选择，也可以跟随浏览器。十种语言全部完整翻译，连法律条款也不例外。",
           },
+          {
+            title: "复用已登录的 ChatGPT、Claude 或 Gemini 标签页",
+            body: "通过 Chrome 桥接（本扩展 + 本地 helper），已打开并登录的页面可以作为写作与阅读工作流的模型。无需保存 API Key；标签页需保持打开、站点可正常访问，用量遵循你的账号套餐。",
+          },
         ],
       },
       steps: {
@@ -387,6 +397,11 @@ export const zhCN: Content = {
           {
             q: "会往你们的服务器发东西吗？",
             a: "只有在保留那个可选的匿名统计开关时，才会发送使用计数。不含页面内容、不含提示词、不含 API Key。",
+          },
+          {
+            id: "web-session",
+            q: "能否使用我 Chrome 里已登录的 ChatGPT、Claude 或 Gemini 标签页？",
+            a: "可以。前提是标签页保持打开并已登录，且对应站点可以正常访问。在睿记 Chrome 扩展中打开「设置 → Chrome 桥接」，填写本地 helper 的桥接地址与配对令牌，测试连接并保存后，扩展即可复用该标签页的会话，无需 API Key。用量仍由你在此服务中的账号套餐决定；原有的 API Key 方式照常可用。",
           },
         ],
       },
@@ -452,6 +467,29 @@ export const zhCN: Content = {
             body: "开启同步后，同一批条目在 Chrome 扩展和安卓版里都看得到。",
           },
         ],
+      },
+      webSession: {
+        title: "复用浏览器中已登录的 ChatGPT、Claude 或 Gemini 会话",
+        body: "通过 Chrome 桥接（睿记 Chrome 扩展 + 本地 helper），睿记 Zotero 插件可以复用你在 Chrome 中已登录的 ChatGPT、Claude 或 Gemini 会话，无需保存模型 API Key。标签页需保持打开、站点可正常访问；用量由你账号对应的服务套餐决定。",
+        steps: [
+          {
+            title: "在 Chrome 中登录并打开 ChatGPT、Claude 或 Gemini",
+            body: "打开要使用的站点，登录后至少保留一个标签页打开，供睿记 Zotero 插件在使用期间复用。",
+          },
+          {
+            title: "启动本地 helper，记下配对令牌",
+            body: "启动 Chrome 桥接配套的本地 helper。它默认监听 127.0.0.1:9338；配对令牌保存在本机，按 helper 启动日志提示的查看方式取得（启动日志不打印明文令牌）。",
+          },
+          {
+            title: "让 Chrome 扩展与 helper 配对",
+            body: "在睿记 Chrome 扩展中进入「设置 → Chrome 桥接」，填写桥接地址（默认 http://127.0.0.1:9338）与配对令牌，先测试连接，再保存。",
+          },
+          {
+            title: "在 Zotero 插件中选择网页会话",
+            body: "打开睿记 Zotero 插件的设置，同样填写桥接地址（默认 http://127.0.0.1:9338）与配对令牌（与 Chrome 扩展中填写的一致），将模型提供方选为「Web 会话（浏览器）」，再选择要使用的站点；工作时保持对应标签页打开。",
+          },
+        ],
+        note: "无需 API Key；用量由对应服务的账号套餐决定，睿记不提供免费模型调用。",
       },
       steps: {
         title: "怎么用",
@@ -641,6 +679,11 @@ export const zhCN: Content = {
       { q: "Renota 能接到 Claude Code 或 Cursor 吗？", a: "可以，两条路。付费后，在账号页创建 API 密钥，把 agent 指向云端 MCP 端点（https://cloud.werenota.com/mcp）。或者在本机运行免费开源的 renota-mcp server —— 不需要账号。两种方式都是只读的：agent 能找到并引用你的条目，但不能修改或删除。" },
       { id: "data-flow", q: "Renota 会向 cloud.werenota.com 发送什么数据，什么时候发送？", a: "Renota 本地优先：知识库默认只保存在本机，云同步是可自行开启的可选副本。不主动开启云同步就不会发送任何数据。cloud.werenota.com 是 Renota 自有的云服务（与本站同一运营方），只用于可选的云同步、Pro 的云端 MCP 端点和账号/计费。云同步默认关闭：在你于 设置 → 云同步 用邮箱验证码或浏览器配对码登录之前，不会上传任何内容。登录后，插件会在启动时与每 10 分钟同步一次你的知识条目——摘录、高亮、生成的洞见、Zotero 批注与笔记，以及它们的来源元数据（标题、URL、书内位置）——并在设置面板查询状态时检查套餐/用量（GET /v1/sync/ping、GET /v1/billing/status）。插件不会上传书籍文件、本地书内索引、你的模型 API Key 或 AI 对话内容：模型请求从你的设备直接发给你配置的服务商。完整说明见隐私政策。" },
       { id: "cloud-sync-off", q: "cloud.werenota.com 真的是 Renota 的域名吗？怎么关闭云同步？", a: "是 —— cloud.werenota.com 是 Renota 自有的第一方云服务域名（www.werenota.com 是官网、账号页与更新托管域名）。要停止同步：在 设置 → 云同步 取消勾选「启用云同步」；要彻底停止并清除凭据：点「退出登录」，它会在服务端吊销设备令牌（DELETE /v1/devices/:id）。云端已存数据可在账号页删除。只要还处于登录状态，打开设置面板仍可能触发一次状态查询（GET /v1/sync/ping 与 GET /v1/billing/status，缓存 20 秒）；取消后不会有后台请求。" },
+      {
+        id: "web-session",
+        q: "能否使用我 Chrome 里已登录的 ChatGPT、Claude 或 Gemini 标签页？",
+        a: "可以，通过 Chrome 桥接实现：睿记 Chrome 扩展加本地 helper（默认监听 127.0.0.1:9338）。保持 Chrome 中一个 ChatGPT、Claude 或 Gemini 标签页已打开并登录，在「设置 → Chrome 桥接」用配对令牌完成扩展与 helper 的配对后，扩展即可在不保存模型 API Key 的情况下复用该页面的会话；睿记 Zotero 插件也能通过同一桥接使用。标签页需保持打开、站点可正常访问；用量由你对应的服务账号套餐决定，睿记不提供免费模型调用。",
+      },
     ],
   },
 
@@ -682,6 +725,7 @@ export const zhCN: Content = {
     },
     note:
       "价格为美元，按月预付。API Key 从不离开你的设备 —— 订阅费用涵盖云同步与云端 MCP。随时可以取消，取消后仍可使用到已付费周期的最后一刻。",
+    webSessionNote: "网页会话（经 Chrome 桥接使用 Chrome 中已登录的 ChatGPT、Claude 或 Gemini 标签页）的用量遵循对应服务的套餐，与本套餐无关；睿记不提供免费模型调用。",
     faqTitle: "关于订阅",
     faq: [
       {
