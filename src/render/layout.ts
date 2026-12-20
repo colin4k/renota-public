@@ -243,7 +243,7 @@ function fullTitle(meta: PageMeta): string {
  * - PostYourStartup 同样是实时图（`/api/badge/renota?theme=light`），回链上的 `?ref=badge`
  *   是对方的来源标记 —— 与 Zivvi 一样不能下载自托管。
  *
- * 五者都只在首页输出：多放一页就多一次到第三方的请求，而五家看的都是首页。
+ * 六者都只在首页输出：多放一页就多一次到第三方的请求，而六家看的都是首页。
  */
 const SHAPELESS_BADGE = `<a class="footer-badge" href="https://shapelessai.com/ai-tools/renota?utm_source=werenota.com" target="_blank" rel="noopener noreferrer" title="Renota - Featured on ShapelessAI" style="display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 20px 0 14px;border-radius:14px;background:#14181e;border:1.5px solid rgba(100,160,248,.38);box-sizing:border-box;text-decoration:none;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif;line-height:1"><img src="https://shapelessai.com/brand/logo-mark.png" alt="" width="54" height="30" style="display:block;height:30px;width:auto;filter:brightness(2.1) saturate(.8)"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:10px;font-weight:700;letter-spacing:.16em;color:#9aa0a8">FEATURED ON</span><span style="font-size:20px;font-weight:700;letter-spacing:-.02em;color:#f8f8f4">Shapeless<span style="color:#64a0f8">AI</span></span></span></a>`;
 
@@ -254,6 +254,8 @@ const LAUNCHNEST_BADGE = `<a class="footer-badge" href="https://launchnest.io/p/
 const KITTYLAUNCH_BADGE = `<a class="footer-badge" href="https://kittylaunch.com/p/renota?utm_source=badge" target="_blank" rel="noopener"><img src="https://kittylaunch.com/api/public/badges/launch_badge.svg?style=pill&theme=light" width="296" height="76" alt="Renota, Verified by KittyLaunch" data-kittylaunch-badge="1" /></a>`;
 
 const POSTYOURSTARTUP_BADGE = `<a class="footer-badge" href="https://postyourstartup.com/startup/renota?ref=badge" target="_blank" rel="noopener"><img src="https://postyourstartup.com/api/badge/renota?theme=light" alt="Featured on PostYourStartup" width="212" height="55" /></a>`;
+
+const SAASCITY_BADGE = `<a class="footer-badge" href="https://saascity.io" target="_blank" rel="noopener"><img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" /></a>`;
 
 
 export function renderPage(meta: PageMeta): string {
@@ -283,6 +285,7 @@ export function renderPage(meta: PageMeta): string {
         ${POSTYOURSTARTUP_BADGE}
         ${ZIVVI_BADGE}
         ${KITTYLAUNCH_BADGE}
+        ${SAASCITY_BADGE}
       </div>`
       : "";
 
